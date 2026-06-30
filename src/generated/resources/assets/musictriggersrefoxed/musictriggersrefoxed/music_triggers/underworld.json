@@ -1,0 +1,9 @@
+{
+  "location": "musictriggersrefoxed:music.underworld",
+  "playing_conditions": [
+    {
+      "type": "musictriggersrefoxed:dimension",
+      "dimension": "minecraft:the_nether"
+    }
+  ]
+}

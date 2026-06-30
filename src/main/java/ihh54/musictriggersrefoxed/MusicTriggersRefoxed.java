@@ -1,7 +1,12 @@
 package ihh54.musictriggersrefoxed;
 
-import ihh54.musictriggersrefoxed.condition.IsMainMenuTriggerCondition;
-import ihh54.musictriggersrefoxed.condition.IsWinScreenTriggerCondition;
+import ihh54.musictriggersrefoxed.condition.AndTriggerCondition;
+import ihh54.musictriggersrefoxed.condition.BiomeTriggerCondition;
+import ihh54.musictriggersrefoxed.condition.DimensionTriggerCondition;
+import ihh54.musictriggersrefoxed.condition.MainMenuTriggerCondition;
+import ihh54.musictriggersrefoxed.condition.NotTriggerCondition;
+import ihh54.musictriggersrefoxed.condition.OrTriggerCondition;
+import ihh54.musictriggersrefoxed.condition.WinScreenTriggerCondition;
 import ihh54.musictriggersrefoxed.condition.TriggerConditionRegistry;
 import ihh54.musictriggersrefoxed.data.MtrMusicTriggerResourcePackProvider;
 import net.neoforged.api.distmarker.Dist;
@@ -37,8 +42,13 @@ public class MusicTriggersRefoxed {
     }
 
     private void initializeClientRegistries(InitializeClientRegistriesEvent event) {
-        TriggerConditionRegistry.register(IsMainMenuTriggerCondition.ID, IsMainMenuTriggerCondition.CODEC);
-        TriggerConditionRegistry.register(IsWinScreenTriggerCondition.ID, IsWinScreenTriggerCondition.CODEC);
+        TriggerConditionRegistry.register(AndTriggerCondition.ID, AndTriggerCondition.CODEC);
+        TriggerConditionRegistry.register(BiomeTriggerCondition.ID, BiomeTriggerCondition.CODEC);
+        TriggerConditionRegistry.register(DimensionTriggerCondition.ID, DimensionTriggerCondition.CODEC);
+        TriggerConditionRegistry.register(MainMenuTriggerCondition.ID, MainMenuTriggerCondition.CODEC);
+        TriggerConditionRegistry.register(NotTriggerCondition.ID, NotTriggerCondition.CODEC);
+        TriggerConditionRegistry.register(OrTriggerCondition.ID, OrTriggerCondition.CODEC);
+        TriggerConditionRegistry.register(WinScreenTriggerCondition.ID, WinScreenTriggerCondition.CODEC);
     }
 
     private void playSound(PlaySoundEvent event) {

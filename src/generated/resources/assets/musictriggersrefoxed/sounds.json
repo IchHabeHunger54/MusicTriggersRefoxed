@@ -1,8 +1,32 @@
 {
+  "music.corruption": {
+    "sounds": [
+      {
+        "name": "musictriggersrefoxed:corruption",
+        "stream": true
+      }
+    ]
+  },
   "music.overworld_day": {
     "sounds": [
       {
         "name": "musictriggersrefoxed:overworld_day",
+        "stream": true
+      }
+    ]
+  },
+  "music.title_screen": {
+    "sounds": [
+      {
+        "name": "musictriggersrefoxed:title_screen",
+        "stream": true
+      }
+    ]
+  },
+  "music.underworld": {
+    "sounds": [
+      {
+        "name": "musictriggersrefoxed:underworld",
         "stream": true
       }
     ]

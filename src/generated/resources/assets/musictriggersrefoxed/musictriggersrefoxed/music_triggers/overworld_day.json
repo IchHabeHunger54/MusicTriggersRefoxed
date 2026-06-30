@@ -2,7 +2,8 @@
   "location": "musictriggersrefoxed:music.overworld_day",
   "playing_conditions": [
     {
-      "type": "musictriggersrefoxed:is_main_menu"
+      "type": "musictriggersrefoxed:dimension",
+      "dimension": "minecraft:overworld"
     }
   ]
 }

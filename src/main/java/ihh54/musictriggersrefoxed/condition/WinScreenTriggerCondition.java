@@ -6,10 +6,10 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.WinScreen;
 import net.minecraft.resources.Identifier;
 
-public record IsWinScreenTriggerCondition() implements TriggerCondition {
-    public static final IsWinScreenTriggerCondition INSTANCE = new IsWinScreenTriggerCondition();
-    public static final Identifier ID = Identifier.fromNamespaceAndPath(MusicTriggersRefoxed.MOD_ID, "is_win_screen");
-    public static final MapCodec<IsWinScreenTriggerCondition> CODEC = MapCodec.unit(INSTANCE);
+public record WinScreenTriggerCondition() implements TriggerCondition {
+    public static final WinScreenTriggerCondition INSTANCE = new WinScreenTriggerCondition();
+    public static final Identifier ID = Identifier.fromNamespaceAndPath(MusicTriggersRefoxed.MOD_ID, "win_screen");
+    public static final MapCodec<WinScreenTriggerCondition> CODEC = MapCodec.unit(INSTANCE);
 
     @Override
     public Identifier id() {

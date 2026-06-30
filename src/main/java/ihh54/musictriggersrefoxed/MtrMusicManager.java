@@ -4,6 +4,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.sounds.Sound;
 import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.resources.Identifier;
+import net.minecraft.sounds.Music;
 import net.neoforged.neoforge.client.ClientHooks;
 import net.neoforged.neoforge.client.event.sound.PlaySoundEvent;
 import org.jspecify.annotations.Nullable;
@@ -29,7 +30,12 @@ public final class MtrMusicManager {
     public void onPlaySound(PlaySoundEvent event) {
         Minecraft mc = Minecraft.getInstance();
         SoundInstance sound = event.getSound();
-        Identifier selected = ClientHooks.selectMusic(mc.getSituationalMusic(), currentMusic).sound().getKey().identifier();
+        Music music = ClientHooks.selectMusic(mc.getSituationalMusic(), currentMusic);
+        if (music == null) {
+            event.setSound(null);
+            return;
+        }
+        Identifier selected = music.sound().getKey().identifier();
         if (sound == null || !sound.getIdentifier().equals(selected)) return;
         //TODO 26.2+ reevaluate
         if (selected.equals(replaced)) {

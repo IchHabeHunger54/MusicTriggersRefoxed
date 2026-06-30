@@ -1,0 +1,9 @@
+{
+  "location": "musictriggersrefoxed:music.title_screen",
+  "playing_conditions": [
+    {
+      "type": "musictriggersrefoxed:main_menu"
+    }
+  ],
+  "priority": 100.0
+}

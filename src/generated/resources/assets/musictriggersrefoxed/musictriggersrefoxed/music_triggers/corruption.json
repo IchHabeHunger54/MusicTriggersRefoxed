@@ -1,0 +1,9 @@
+{
+  "location": "musictriggersrefoxed:music.corruption",
+  "playing_conditions": [
+    {
+      "type": "musictriggersrefoxed:dimension",
+      "dimension": "minecraft:the_end"
+    }
+  ]
+}
