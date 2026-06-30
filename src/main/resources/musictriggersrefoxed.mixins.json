@@ -2,7 +2,9 @@
   "required": true,
   "package": "ihh54.musictriggersrefoxed.mixin",
   "compatibilityLevel": "JAVA_25",
-  "mixins": [],
+  "mixins": [
+    "MusicManagerMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   },
