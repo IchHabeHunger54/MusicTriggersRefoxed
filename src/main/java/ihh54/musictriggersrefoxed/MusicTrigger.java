@@ -2,7 +2,7 @@ package ihh54.musictriggersrefoxed;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import ihh54.musictriggersrefoxed.resource.TriggerCondition;
+import ihh54.musictriggersrefoxed.condition.TriggerCondition;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.network.chat.Component;
@@ -20,16 +20,14 @@ public record MusicTrigger(Identifier location, Optional<Component> displayName,
         ComponentSerialization.CODEC.optionalFieldOf("display_name").forGetter(MusicTrigger::displayName),
         Codec.FLOAT.optionalFieldOf("priority", 0f).forGetter(MusicTrigger::priority),
         ExtraCodecs.NON_NEGATIVE_INT.optionalFieldOf("min_delay", 0).forGetter(MusicTrigger::minDelay),
-        ExtraCodecs.NON_NEGATIVE_INT.optionalFieldOf("max_delay", 0).forGetter(MusicTrigger::maxDelay)
+        ExtraCodecs.NON_NEGATIVE_INT.optionalFieldOf("max_delay", 0).forGetter(MusicTrigger::maxDelay),
+        TriggerCondition.CODEC.listOf().optionalFieldOf("playing_conditions", List.of()).forGetter(MusicTrigger::playingConditions)
     ).apply(inst, MusicTrigger::new));
 
-    @SuppressWarnings("OptionalUsedAsFieldOrParameterType")
-    private MusicTrigger(Identifier location, Optional<Component> displayName, float priority, int minDelay, int maxDelay) {
-        this(location, displayName, priority, minDelay, maxDelay, List.of());
-    }
-
     public boolean test() {
-        return true; //TODO
+        return playingConditions
+            .stream()
+            .allMatch(TriggerCondition::test);
     }
 
     public SoundInstance createSoundInstance() {

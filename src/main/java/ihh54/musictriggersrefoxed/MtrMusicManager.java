@@ -41,6 +41,9 @@ public final class MtrMusicManager {
             currentMusic = trigger.createSoundInstance();
             replaced = selected;
             event.setSound(currentMusic);
+        } else {
+            currentMusic = null;
+            replaced = null;
         }
     }
 }
