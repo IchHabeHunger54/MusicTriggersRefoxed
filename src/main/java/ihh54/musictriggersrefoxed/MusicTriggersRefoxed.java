@@ -1,17 +1,30 @@
 package ihh54.musictriggersrefoxed;
 
+import ihh54.musictriggersrefoxed.data.MtrMusicTriggerProvider;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.client.event.AddClientReloadListenersEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
+import net.neoforged.neoforge.data.event.GatherDataEvent;
 
-@Mod(value = MusicTriggersRefoxed.MODID, dist = Dist.CLIENT)
+@Mod(value = MusicTriggersRefoxed.MOD_ID, dist = Dist.CLIENT)
 public class MusicTriggersRefoxed {
-    public static final String MODID = "musictriggersrefoxed";
+    public static final String MOD_ID = "musictriggersrefoxed";
 
-    public MusicTriggersRefoxed(IEventBus modEventBus, ModContainer container) {
+    public MusicTriggersRefoxed(IEventBus bus, ModContainer container) {
         container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
+        bus.addListener(AddClientReloadListenersEvent.class, this::addClientReloadListeners);
+        bus.addListener(GatherDataEvent.Client.class, this::gatherDataClient);
+    }
+
+    private void addClientReloadListeners(AddClientReloadListenersEvent event) {
+        event.addListener(MusicTriggerManager.ID, MusicTriggerManager.INSTANCE);
+    }
+
+    private void gatherDataClient(GatherDataEvent.Client event) {
+        event.addProvider(new MtrMusicTriggerProvider(event.getGenerator().getPackOutput(), event.getLookupProvider()));
     }
 }

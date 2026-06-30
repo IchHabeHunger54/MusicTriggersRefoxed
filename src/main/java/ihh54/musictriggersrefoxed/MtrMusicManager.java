@@ -1,6 +1,5 @@
 package ihh54.musictriggersrefoxed;
 
-import ihh54.musictriggersrefoxed.resource.MusicTrigger;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.sounds.Sound;
 import net.minecraft.client.resources.sounds.SoundInstance;
@@ -100,7 +99,7 @@ public final class MtrMusicManager {
 
     @Nullable
     private MusicTrigger getSituationalMusic() {
-        return MusicTrigger.OVERWORLD_DAY;
+        return MusicTriggerManager.INSTANCE.getSituationalMusic();
     }
 
     private boolean fadePlaying(float volume) {
