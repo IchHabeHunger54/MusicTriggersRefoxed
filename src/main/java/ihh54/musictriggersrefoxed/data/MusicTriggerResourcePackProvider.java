@@ -1,0 +1,95 @@
+package ihh54.musictriggersrefoxed.data;
+
+import com.google.gson.JsonObject;
+import ihh54.musictriggersrefoxed.mixin.SoundDefinitionAccessor;
+import net.minecraft.data.CachedOutput;
+import net.minecraft.data.DataProvider;
+import net.minecraft.data.PackOutput;
+import net.minecraft.resources.Identifier;
+import net.neoforged.neoforge.common.data.LanguageProvider;
+import net.neoforged.neoforge.common.data.SoundDefinition;
+import net.neoforged.neoforge.common.data.SoundDefinitionsProvider;
+import net.neoforged.neoforge.data.event.GatherDataEvent;
+
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.concurrent.CompletableFuture;
+import java.util.function.UnaryOperator;
+
+public abstract class MusicTriggerResourcePackProvider implements DataProvider {
+    private final PackOutput output;
+    private final String modId;
+    private final LanguageProvider languageProvider;
+    private final MusicTriggerProvider musicTriggerProvider;
+    private final SoundsJsonProvider soundDefinitionsProvider;
+
+    public MusicTriggerResourcePackProvider(GatherDataEvent event, String modId) {
+        this.output = event.getGenerator().getPackOutput();
+        this.modId = modId;
+        languageProvider = new LanguageProvider(output, modId, "en_us") {
+            @Override
+            protected void addTranslations() {}
+        };
+        musicTriggerProvider = new MusicTriggerProvider(output, modId) {
+            @Override
+            public void generate() {}
+        };
+        soundDefinitionsProvider = new SoundsJsonProvider(output, modId);
+        event.addProvider(this);
+    }
+
+    @Override
+    public CompletableFuture<?> run(CachedOutput cache) {
+        generate();
+        return CompletableFuture.allOf(languageProvider.run(cache), musicTriggerProvider.run(cache), soundDefinitionsProvider.run(cache));
+    }
+
+    @Override
+    public String getName() {
+        return "Music Trigger Resource Packs for mod: " + modId;
+    }
+
+    protected abstract void generate();
+
+    public void add(String name, String displayName, UnaryOperator<SoundDefinition> soundDefinitionOperator, UnaryOperator<SoundDefinition.Sound> soundOperator, UnaryOperator<MusicTriggerBuilder> musicTriggerOperator) {
+        Identifier location = Identifier.fromNamespaceAndPath(modId, name);
+        Identifier prefixedLocation = location.withPrefix("music.");
+        languageProvider.add(prefixedLocation.toShortLanguageKey(), displayName);
+        soundDefinitionsProvider.add(prefixedLocation, soundDefinitionOperator.apply(SoundDefinition.definition()
+            .with(soundOperator.apply(SoundDefinition.Sound.sound(location, SoundDefinition.SoundType.SOUND)))));
+        musicTriggerOperator.apply(musicTriggerProvider.builder(name, prefixedLocation));
+    }
+
+    private class SoundsJsonProvider extends SoundDefinitionsProvider {
+        private final Map<String, SoundDefinition> sounds = new LinkedHashMap<>();
+
+        private SoundsJsonProvider(PackOutput output, String modId) {
+            super(output, modId);
+        }
+
+        @Override
+        public void registerSounds() {
+        }
+
+        @Override
+        public void add(Identifier soundEvent, SoundDefinition definition) {
+            if (this.sounds.put(soundEvent.getPath(), definition) != null) {
+                throw new IllegalStateException("Sound event '" + modId + ":" + soundEvent + "' already exists");
+            }
+        }
+
+        @Override
+        public CompletableFuture<?> run(CachedOutput cache) {
+            return sounds.isEmpty()
+                ? CompletableFuture.allOf()
+                : DataProvider.saveStable(cache, mapToJson(sounds), output.getOutputFolder(PackOutput.Target.RESOURCE_PACK).resolve(modId).resolve("sounds.json"));
+        }
+
+        @SuppressWarnings("DataFlowIssue")
+        private JsonObject mapToJson(final Map<String, SoundDefinition> map) {
+            final JsonObject obj = new JsonObject();
+            map.forEach((k, v) -> obj.add(k, ((SoundDefinitionAccessor) (Object) v).callSerialize()));
+            return obj;
+        }
+    }
+}

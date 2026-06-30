@@ -3,7 +3,7 @@ package ihh54.musictriggersrefoxed;
 import ihh54.musictriggersrefoxed.condition.IsMainMenuTriggerCondition;
 import ihh54.musictriggersrefoxed.condition.IsWinScreenTriggerCondition;
 import ihh54.musictriggersrefoxed.condition.TriggerConditionRegistry;
-import ihh54.musictriggersrefoxed.data.MtrMusicTriggerProvider;
+import ihh54.musictriggersrefoxed.data.MtrMusicTriggerResourcePackProvider;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -33,7 +33,7 @@ public class MusicTriggersRefoxed {
     }
 
     private void gatherDataClient(GatherDataEvent.Client event) {
-        event.addProvider(new MtrMusicTriggerProvider(event.getGenerator().getPackOutput(), event.getLookupProvider()));
+        new MtrMusicTriggerResourcePackProvider(event);
     }
 
     private void initializeClientRegistries(InitializeClientRegistriesEvent event) {

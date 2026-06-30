@@ -1,5 +1,5 @@
 {
-  "location": "musictriggersrefoxed:terraria.overworld_day",
+  "location": "musictriggersrefoxed:music.overworld_day",
   "playing_conditions": [
     {
       "type": "musictriggersrefoxed:is_main_menu"

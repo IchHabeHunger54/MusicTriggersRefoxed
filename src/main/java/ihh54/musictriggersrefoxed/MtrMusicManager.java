@@ -21,7 +21,7 @@ public final class MtrMusicManager {
     public String getCurrentMusicTranslationKey() {
         if (currentMusic != null) {
             Sound sound = currentMusic.getSound();
-            if (sound != null) return sound.getLocation().toShortLanguageKey();
+            if (sound != null) return sound.getLocation().withPrefix("music.").toShortLanguageKey();
         }
         return null;
     }

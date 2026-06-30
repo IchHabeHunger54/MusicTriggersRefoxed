@@ -1,6 +1,5 @@
 {
-  "terraria.overworld_day": {
-    "category": "music",
+  "music.overworld_day": {
     "sounds": [
       {
         "name": "musictriggersrefoxed:overworld_day",
