@@ -30,7 +30,7 @@ public record MusicTrigger(Identifier location, float priority, List<TriggerCond
             1,
             1,
             SoundInstance.createUnseededRandom(),
-            false,
+            true,
             0,
             SoundInstance.Attenuation.NONE,
             0,

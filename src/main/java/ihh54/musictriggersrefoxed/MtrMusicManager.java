@@ -5,6 +5,8 @@ import net.minecraft.client.resources.sounds.Sound;
 import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.Music;
+import net.minecraft.world.entity.player.Abilities;
+import net.minecraft.world.entity.player.Player;
 import net.neoforged.neoforge.client.ClientHooks;
 import net.neoforged.neoforge.client.event.sound.PlaySoundEvent;
 import org.jspecify.annotations.Nullable;
@@ -12,7 +14,9 @@ import org.jspecify.annotations.Nullable;
 public final class MtrMusicManager {
     public static final MtrMusicManager INSTANCE = new MtrMusicManager();
     @Nullable
-    private SoundInstance currentMusic;
+    private MusicTrigger currentTrigger;
+    @Nullable
+    private SoundInstance currentSound;
     @Nullable
     private Identifier replaced;
 
@@ -20,8 +24,8 @@ public final class MtrMusicManager {
 
     @Nullable
     public String getCurrentMusicTranslationKey() {
-        if (currentMusic != null) {
-            Sound sound = currentMusic.getSound();
+        if (currentSound != null) {
+            Sound sound = currentSound.getSound();
             if (sound != null) return sound.getLocation().withPrefix("music.").toShortLanguageKey();
         }
         return null;
@@ -30,25 +34,42 @@ public final class MtrMusicManager {
     public void onPlaySound(PlaySoundEvent event) {
         Minecraft mc = Minecraft.getInstance();
         SoundInstance sound = event.getSound();
-        Music music = ClientHooks.selectMusic(mc.getSituationalMusic(), currentMusic);
+        if (sound == null) return;
+        //TODO 26.2+ reevaluate
+        Music music = ClientHooks.selectMusic(mc.getSituationalMusic(), currentSound);
         if (music == null) {
+            MusicTriggersRefoxed.LOGGER.debug("Canceling playing of music because music selected by Minecraft was empty");
             event.setSound(null);
             return;
         }
         Identifier selected = music.sound().getKey().identifier();
-        if (sound == null || !sound.getIdentifier().equals(selected)) return;
-        //TODO 26.2+ reevaluate
+        if (!sound.getIdentifier().equals(selected)) return;
         if (selected.equals(replaced)) {
+            MusicTriggersRefoxed.LOGGER.debug("Canceling playing of music {} as it has already been replaced", replaced);
             event.setSound(null);
             return;
         }
         MusicTrigger trigger = MusicTriggerManager.INSTANCE.getSituationalMusic();
-        if (trigger != null) {
-            currentMusic = trigger.createSoundInstance();
+        if (currentTrigger != null && trigger != null && currentTrigger.location().equals(trigger.location())) {
+            MusicTriggersRefoxed.LOGGER.debug("Continuing to play music {} as replaced music changes from {} to {}", currentSound.getIdentifier(), replaced, selected);
             replaced = selected;
-            event.setSound(currentMusic);
+            event.setSound(null);
+            return;
+        }
+        if (currentSound != null) {
+            mc.getSoundManager().stop(currentSound);
+            MusicTriggersRefoxed.LOGGER.debug("Stopping music {}", currentSound.getIdentifier());
+            event.setSound(null);
+        }
+        if (trigger != null) {
+            currentTrigger = trigger;
+            currentSound = trigger.createSoundInstance();
+            replaced = selected;
+            MusicTriggersRefoxed.LOGGER.debug("Replacing music {} with music {}", replaced, currentSound.getIdentifier());
+            event.setSound(currentSound);
         } else {
-            currentMusic = null;
+            currentTrigger = null;
+            currentSound = null;
             replaced = null;
         }
     }
