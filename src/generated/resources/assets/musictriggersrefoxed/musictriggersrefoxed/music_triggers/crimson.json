@@ -3,7 +3,9 @@
   "playing_conditions": [
     {
       "type": "musictriggersrefoxed:biome",
-      "biomes": "#c:is_nether_forest"
+      "biomes": [
+        "#c:is_nether_forest"
+      ]
     }
   ],
   "priority": 10.0

@@ -21,10 +21,13 @@ import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 @Mod(value = MusicTriggersRefoxed.MOD_ID, dist = Dist.CLIENT)
 public class MusicTriggersRefoxed {
     public static final String MOD_ID = "musictriggersrefoxed";
+    public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
     public MusicTriggersRefoxed(IEventBus bus, ModContainer container) {
         container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);

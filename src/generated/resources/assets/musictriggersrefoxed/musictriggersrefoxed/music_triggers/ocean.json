@@ -3,7 +3,9 @@
   "playing_conditions": [
     {
       "type": "musictriggersrefoxed:biome",
-      "biomes": "#c:is_ocean"
+      "biomes": [
+        "#c:is_ocean"
+      ]
     }
   ],
   "priority": 10.0

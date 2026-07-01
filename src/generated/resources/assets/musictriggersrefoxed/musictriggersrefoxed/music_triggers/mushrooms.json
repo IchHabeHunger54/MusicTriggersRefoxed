@@ -3,7 +3,9 @@
   "playing_conditions": [
     {
       "type": "musictriggersrefoxed:biome",
-      "biomes": "#c:is_mushroom"
+      "biomes": [
+        "#c:is_mushroom"
+      ]
     }
   ],
   "priority": 10.0

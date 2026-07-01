@@ -6,12 +6,15 @@ import ihh54.musictriggersrefoxed.condition.DimensionTriggerCondition;
 import ihh54.musictriggersrefoxed.condition.MainMenuTriggerCondition;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.data.SoundDefinition;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 
+import java.util.Arrays;
 import java.util.function.UnaryOperator;
 
 public class MtrMusicTriggerResourcePackProvider extends MusicTriggerResourcePackProvider {
@@ -27,25 +30,25 @@ public class MtrMusicTriggerResourcePackProvider extends MusicTriggerResourcePac
             .condition(MainMenuTriggerCondition.INSTANCE));
         add("ice", "Scott Lloyd Shelly - Ice", trigger -> trigger
             .priority(10)
-            .condition(new BiomeTriggerCondition(biomes.getOrThrow(Tags.Biomes.IS_COLD_OVERWORLD))));
+            .condition(biomeTriggerCondition(Tags.Biomes.IS_COLD_OVERWORLD)));
         add("desert", "Scott Lloyd Shelly - Desert", trigger -> trigger
             .priority(10)
-            .condition(new BiomeTriggerCondition(biomes.getOrThrow(Tags.Biomes.IS_DESERT))));
+            .condition(biomeTriggerCondition(Tags.Biomes.IS_DESERT)));
         add("jungle", "Scott Lloyd Shelly - Jungle", trigger -> trigger
             .priority(10)
-            .condition(new BiomeTriggerCondition(biomes.getOrThrow(Tags.Biomes.IS_JUNGLE))));
+            .condition(biomeTriggerCondition(Tags.Biomes.IS_JUNGLE)));
         add("ocean", "Scott Lloyd Shelly - Ocean", trigger -> trigger
             .priority(10)
-            .condition(new BiomeTriggerCondition(biomes.getOrThrow(Tags.Biomes.IS_OCEAN))));
+            .condition(biomeTriggerCondition(Tags.Biomes.IS_OCEAN)));
         add("mushrooms", "Scott Lloyd Shelly - Mushrooms", trigger -> trigger
             .priority(10)
-            .condition(new BiomeTriggerCondition(biomes.getOrThrow(Tags.Biomes.IS_MUSHROOM))));
+            .condition(biomeTriggerCondition(Tags.Biomes.IS_MUSHROOM)));
         add("high_wind", "Scott Lloyd Shelly - High Wind", trigger -> trigger
             .priority(10)
-            .condition(new BiomeTriggerCondition(biomes.getOrThrow(Tags.Biomes.IS_MOUNTAIN))));
+            .condition(biomeTriggerCondition(Tags.Biomes.IS_MOUNTAIN)));
         add("crimson", "Scott Lloyd Shelly - Crimson", trigger -> trigger
             .priority(10)
-            .condition(new BiomeTriggerCondition(biomes.getOrThrow(Tags.Biomes.IS_NETHER_FOREST))));
+            .condition(biomeTriggerCondition(Tags.Biomes.IS_NETHER_FOREST)));
         add("overworld_day", "Scott Lloyd Shelly - Overworld Day", trigger -> trigger
             .condition(new DimensionTriggerCondition(Level.OVERWORLD)));
         add("corruption", "Scott Lloyd Shelly - Corruption", trigger -> trigger
@@ -75,5 +78,14 @@ public class MtrMusicTriggerResourcePackProvider extends MusicTriggerResourcePac
 
     private void add(String name, String displayName, UnaryOperator<MusicTriggerBuilder> builder) {
         add(name, displayName, UnaryOperator.identity(), SoundDefinition.Sound::stream, builder);
+    }
+
+    @SafeVarargs
+    private BiomeTriggerCondition biomeTriggerCondition(TagKey<Biome>... biomes) {
+        return new BiomeTriggerCondition(Arrays.stream(biomes)
+            .map(TagKey::location)
+            .map(Identifier::toString)
+            .map(e -> "#" + e)
+            .toList());
     }
 }

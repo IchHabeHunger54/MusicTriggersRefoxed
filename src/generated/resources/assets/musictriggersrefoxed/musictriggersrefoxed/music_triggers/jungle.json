@@ -3,7 +3,9 @@
   "playing_conditions": [
     {
       "type": "musictriggersrefoxed:biome",
-      "biomes": "#c:is_jungle"
+      "biomes": [
+        "#c:is_jungle"
+      ]
     }
   ],
   "priority": 10.0

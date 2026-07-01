@@ -26,7 +26,7 @@ public final class MusicTriggerManager extends SimpleJsonResourceReloadListener<
     protected void apply(Map<Identifier, MusicTrigger> preparations, ResourceManager manager, ProfilerFiller profiler) {
         triggers.clear();
         triggers.addAll(preparations.values());
-        triggers.sort(Comparator.comparing(MusicTrigger::priority));
+        triggers.sort(Comparator.comparing(MusicTrigger::priority).reversed());
     }
 
     @Nullable
