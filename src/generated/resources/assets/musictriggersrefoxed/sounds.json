@@ -47,6 +47,14 @@
       }
     ]
   },
+  "music.jungle_night": {
+    "sounds": [
+      {
+        "name": "musictriggersrefoxed:jungle_night",
+        "stream": true
+      }
+    ]
+  },
   "music.mushrooms": {
     "sounds": [
       {
@@ -63,10 +71,26 @@
       }
     ]
   },
+  "music.ocean_night": {
+    "sounds": [
+      {
+        "name": "musictriggersrefoxed:ocean_night",
+        "stream": true
+      }
+    ]
+  },
   "music.overworld_day": {
     "sounds": [
       {
         "name": "musictriggersrefoxed:overworld_day",
+        "stream": true
+      }
+    ]
+  },
+  "music.overworld_night": {
+    "sounds": [
+      {
+        "name": "musictriggersrefoxed:overworld_night",
         "stream": true
       }
     ]

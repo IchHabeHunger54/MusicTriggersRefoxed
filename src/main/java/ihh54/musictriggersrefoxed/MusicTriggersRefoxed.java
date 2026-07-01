@@ -2,6 +2,7 @@ package ihh54.musictriggersrefoxed;
 
 import ihh54.musictriggersrefoxed.condition.AndTriggerCondition;
 import ihh54.musictriggersrefoxed.condition.BiomeTriggerCondition;
+import ihh54.musictriggersrefoxed.condition.DaytimeTriggerCondition;
 import ihh54.musictriggersrefoxed.condition.DimensionTriggerCondition;
 import ihh54.musictriggersrefoxed.condition.MainMenuTriggerCondition;
 import ihh54.musictriggersrefoxed.condition.NotTriggerCondition;
@@ -54,6 +55,7 @@ public class MusicTriggersRefoxed {
     private void initializeClientRegistries(InitializeClientRegistriesEvent event) {
         TriggerConditionRegistry.register(AndTriggerCondition.ID, AndTriggerCondition.CODEC);
         TriggerConditionRegistry.register(BiomeTriggerCondition.ID, BiomeTriggerCondition.CODEC);
+        TriggerConditionRegistry.register(DaytimeTriggerCondition.ID, DaytimeTriggerCondition.CODEC);
         TriggerConditionRegistry.register(DimensionTriggerCondition.ID, DimensionTriggerCondition.CODEC);
         TriggerConditionRegistry.register(MainMenuTriggerCondition.ID, MainMenuTriggerCondition.CODEC);
         TriggerConditionRegistry.register(NotTriggerCondition.ID, NotTriggerCondition.CODEC);

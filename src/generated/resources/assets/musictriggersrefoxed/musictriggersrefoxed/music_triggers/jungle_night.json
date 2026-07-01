@@ -1,0 +1,17 @@
+{
+  "location": "musictriggersrefoxed:music.jungle_night",
+  "playing_conditions": [
+    {
+      "type": "musictriggersrefoxed:biome",
+      "biomes": [
+        "#c:is_jungle"
+      ]
+    },
+    {
+      "type": "musictriggersrefoxed:daytime",
+      "max": 22500,
+      "min": 13500
+    }
+  ],
+  "priority": 15.0
+}
