@@ -1,0 +1,38 @@
+{
+  "location": "musictriggersrefoxed:music.underground",
+  "playing_conditions": [
+    {
+      "type": "musictriggersrefoxed:dimension",
+      "dimension": "minecraft:overworld"
+    },
+    {
+      "type": "musictriggersrefoxed:height",
+      "max": 56.0
+    },
+    {
+      "type": "musictriggersrefoxed:or",
+      "conditions": [
+        {
+          "type": "musictriggersrefoxed:height",
+          "max": 24.0
+        },
+        {
+          "type": "musictriggersrefoxed:not",
+          "condition": {
+            "type": "musictriggersrefoxed:underwater"
+          }
+        },
+        {
+          "type": "musictriggersrefoxed:not",
+          "condition": {
+            "type": "musictriggersrefoxed:biome",
+            "biomes": [
+              "#c:is_ocean"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "priority": 20.0
+}

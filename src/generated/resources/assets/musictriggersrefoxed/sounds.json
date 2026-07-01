@@ -103,6 +103,14 @@
       }
     ]
   },
+  "music.underground": {
+    "sounds": [
+      {
+        "name": "musictriggersrefoxed:underground",
+        "stream": true
+      }
+    ]
+  },
   "music.underworld": {
     "sounds": [
       {

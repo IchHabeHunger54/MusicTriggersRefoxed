@@ -5,6 +5,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import ihh54.musictriggersrefoxed.MusicTriggersRefoxed;
 import net.minecraft.resources.Identifier;
 
+import java.util.Arrays;
 import java.util.List;
 
 public record AndTriggerCondition(List<TriggerCondition> conditions) implements TriggerCondition {
@@ -12,6 +13,10 @@ public record AndTriggerCondition(List<TriggerCondition> conditions) implements 
     public static final MapCodec<AndTriggerCondition> CODEC = RecordCodecBuilder.mapCodec(inst -> inst.group(
         TriggerCondition.CODEC.listOf().fieldOf("conditions").forGetter(AndTriggerCondition::conditions)
     ).apply(inst, AndTriggerCondition::new));
+
+    public AndTriggerCondition(TriggerCondition... conditions) {
+        this(Arrays.asList(conditions));
+    }
 
     @Override
     public Identifier id() {

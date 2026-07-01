@@ -4,8 +4,11 @@ import ihh54.musictriggersrefoxed.MusicTriggersRefoxed;
 import ihh54.musictriggersrefoxed.condition.BiomeTriggerCondition;
 import ihh54.musictriggersrefoxed.condition.DaytimeTriggerCondition;
 import ihh54.musictriggersrefoxed.condition.DimensionTriggerCondition;
+import ihh54.musictriggersrefoxed.condition.HeightTriggerCondition;
 import ihh54.musictriggersrefoxed.condition.MainMenuTriggerCondition;
 import ihh54.musictriggersrefoxed.condition.NotTriggerCondition;
+import ihh54.musictriggersrefoxed.condition.OrTriggerCondition;
+import ihh54.musictriggersrefoxed.condition.UnderwaterTriggerCondition;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
@@ -16,6 +19,7 @@ import net.neoforged.neoforge.common.data.SoundDefinition;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 
 import java.util.Arrays;
+import java.util.Optional;
 import java.util.function.UnaryOperator;
 
 public class MtrMusicTriggerResourcePackProvider extends MusicTriggerResourcePackProvider {
@@ -28,6 +32,14 @@ public class MtrMusicTriggerResourcePackProvider extends MusicTriggerResourcePac
         add("title_screen", "Scott Lloyd Shelly - Title Screen", trigger -> trigger
             .priority(100)
             .condition(MainMenuTriggerCondition.INSTANCE));
+        add("underground", "Scott Lloyd Shelly - Underground", trigger -> trigger
+            .priority(20)
+            .condition(new DimensionTriggerCondition(Level.OVERWORLD))
+            .condition(new HeightTriggerCondition(Optional.empty(), Optional.of(56.)))
+            .condition(new OrTriggerCondition(
+                new HeightTriggerCondition(Optional.empty(), Optional.of(24.)),
+                new NotTriggerCondition(UnderwaterTriggerCondition.INSTANCE),
+                new NotTriggerCondition(biomeTriggerCondition(Tags.Biomes.IS_OCEAN)))));
         add("jungle_night", "Scott Lloyd Shelly - Jungle Night", trigger -> trigger
             .priority(15)
             .condition(biomeTriggerCondition(Tags.Biomes.IS_JUNGLE))
@@ -48,7 +60,7 @@ public class MtrMusicTriggerResourcePackProvider extends MusicTriggerResourcePac
             .condition(biomeTriggerCondition(Tags.Biomes.IS_OCEAN)));
         add("ice", "Scott Lloyd Shelly - Ice", trigger -> trigger
             .priority(10)
-            .condition(biomeTriggerCondition(Tags.Biomes.IS_COLD_OVERWORLD)));
+            .condition(biomeTriggerCondition(Tags.Biomes.IS_ICY)));
         add("desert", "Scott Lloyd Shelly - Desert", trigger -> trigger
             .priority(10)
             .condition(biomeTriggerCondition(Tags.Biomes.IS_DESERT)));
@@ -68,7 +80,6 @@ public class MtrMusicTriggerResourcePackProvider extends MusicTriggerResourcePac
             .condition(new DimensionTriggerCondition(Level.END)));
         add("underworld", "Scott Lloyd Shelly - Underworld", trigger -> trigger
             .condition(new DimensionTriggerCondition(Level.NETHER)));
-        //TODO Underground: y < 56
         //TODO Boss 2: Wither
         //TODO Boss 3: Ender Dragon
         //TODO Rain: Weather Rain
