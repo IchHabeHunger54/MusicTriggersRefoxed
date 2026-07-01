@@ -11,6 +11,9 @@ public class MusicTriggerBuilder {
     final Identifier id;
     private final Identifier location;
     private final List<TriggerCondition> playingConditions = new ArrayList<>();
+    private Float volume;
+    private Float pitch;
+    private Float fadeOut;
     private Float priority;
 
     MusicTriggerBuilder(Identifier id, Identifier location) {
@@ -23,6 +26,21 @@ public class MusicTriggerBuilder {
         return this;
     }
 
+    public MusicTriggerBuilder volume(float volume) {
+        this.volume = volume;
+        return this;
+    }
+
+    public MusicTriggerBuilder pitch(float pitch) {
+        this.pitch = pitch;
+        return this;
+    }
+
+    public MusicTriggerBuilder fadeOut(float fadeOut) {
+        this.fadeOut = fadeOut;
+        return this;
+    }
+
     public MusicTriggerBuilder condition(TriggerCondition condition) {
         playingConditions.add(condition);
         return this;
@@ -30,6 +48,11 @@ public class MusicTriggerBuilder {
 
 
     MusicTrigger build() {
-        return new MusicTrigger(location, priority == null ? 0 : priority, playingConditions);
+        return new MusicTrigger(location,
+            volume == null ? 1 : volume,
+            pitch == null ? 1 : pitch,
+            fadeOut == null ? MusicTrigger.DEFAULT_FADE_OUT : fadeOut,
+            priority == null ? 0 : priority,
+            playingConditions);
     }
 }
