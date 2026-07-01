@@ -3,10 +3,7 @@ package ihh54.musictriggersrefoxed;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import ihh54.musictriggersrefoxed.condition.TriggerCondition;
-import net.minecraft.client.resources.sounds.SimpleSoundInstance;
-import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.resources.Identifier;
-import net.minecraft.sounds.SoundSource;
 
 import java.util.List;
 
@@ -23,19 +20,7 @@ public record MusicTrigger(Identifier location, float priority, List<TriggerCond
             .allMatch(TriggerCondition::test);
     }
 
-    public SoundInstance createSoundInstance() {
-        return new SimpleSoundInstance(
-            location,
-            SoundSource.MUSIC,
-            1,
-            1,
-            SoundInstance.createUnseededRandom(),
-            true,
-            0,
-            SoundInstance.Attenuation.NONE,
-            0,
-            0,
-            0,
-            true);
+    public MusicSoundInstance createSoundInstance() {
+        return new MusicSoundInstance(location, 1, 1, 0.01f);
     }
 }

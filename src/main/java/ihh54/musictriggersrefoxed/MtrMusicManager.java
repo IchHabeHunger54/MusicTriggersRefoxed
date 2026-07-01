@@ -5,22 +5,37 @@ import net.minecraft.client.resources.sounds.Sound;
 import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.Music;
-import net.minecraft.world.entity.player.Abilities;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.sounds.SoundSource;
 import net.neoforged.neoforge.client.ClientHooks;
 import net.neoforged.neoforge.client.event.sound.PlaySoundEvent;
 import org.jspecify.annotations.Nullable;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public final class MtrMusicManager {
     public static final MtrMusicManager INSTANCE = new MtrMusicManager();
+    private final List<MusicSoundInstance> fadeOuts = new ArrayList<>();
     @Nullable
     private MusicTrigger currentTrigger;
     @Nullable
-    private SoundInstance currentSound;
+    private MusicSoundInstance currentSound;
     @Nullable
     private Identifier replaced;
 
     private MtrMusicManager() {}
+
+    public void tick() {
+        if (fadeOuts.isEmpty()) return;
+        for (MusicSoundInstance sound : fadeOuts) {
+            sound.tickFadeOut();
+            if (sound.getVolume() <= 0) {
+                Minecraft.getInstance().getSoundManager().stop(sound);
+            }
+        }
+        fadeOuts.removeIf(sound -> sound.getVolume() <= 0);
+        Minecraft.getInstance().getSoundManager().refreshCategoryVolume(SoundSource.MASTER);
+    }
 
     @Nullable
     public String getCurrentMusicTranslationKey() {
@@ -31,6 +46,7 @@ public final class MtrMusicManager {
         return null;
     }
 
+    @SuppressWarnings("DataFlowIssue")
     public void onPlaySound(PlaySoundEvent event) {
         Minecraft mc = Minecraft.getInstance();
         SoundInstance sound = event.getSound();
@@ -57,8 +73,9 @@ public final class MtrMusicManager {
             return;
         }
         if (currentSound != null) {
-            mc.getSoundManager().stop(currentSound);
             MusicTriggersRefoxed.LOGGER.debug("Stopping music {}", currentSound.getIdentifier());
+            fadeOuts.add(currentSound);
+            currentSound = null;
             event.setSound(null);
         }
         if (trigger != null) {

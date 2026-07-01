@@ -15,6 +15,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.event.AddClientReloadListenersEvent;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.InitializeClientRegistriesEvent;
 import net.neoforged.neoforge.client.event.sound.PlaySoundEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
@@ -34,6 +35,7 @@ public class MusicTriggersRefoxed {
         bus.addListener(AddClientReloadListenersEvent.class, this::addClientReloadListeners);
         bus.addListener(GatherDataEvent.Client.class, this::gatherDataClient);
         bus.addListener(InitializeClientRegistriesEvent.class, this::initializeClientRegistries);
+        NeoForge.EVENT_BUS.addListener(ClientTickEvent.Post.class, this::tick);
         NeoForge.EVENT_BUS.addListener(PlaySoundEvent.class, this::playSound);
     }
 
@@ -57,6 +59,10 @@ public class MusicTriggersRefoxed {
         TriggerConditionRegistry.register(NotTriggerCondition.ID, NotTriggerCondition.CODEC);
         TriggerConditionRegistry.register(OrTriggerCondition.ID, OrTriggerCondition.CODEC);
         TriggerConditionRegistry.register(WinScreenTriggerCondition.ID, WinScreenTriggerCondition.CODEC);
+    }
+
+    private void tick(ClientTickEvent.Post event) {
+        MtrMusicManager.INSTANCE.tick();
     }
 
     private void playSound(PlaySoundEvent event) {
