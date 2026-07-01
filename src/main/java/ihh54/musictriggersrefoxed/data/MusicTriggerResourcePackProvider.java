@@ -2,6 +2,7 @@ package ihh54.musictriggersrefoxed.data;
 
 import com.google.gson.JsonObject;
 import ihh54.musictriggersrefoxed.mixin.SoundDefinitionAccessor;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
 import net.minecraft.data.PackOutput;
@@ -18,6 +19,7 @@ import java.util.function.UnaryOperator;
 
 public abstract class MusicTriggerResourcePackProvider implements DataProvider {
     private final PackOutput output;
+    private final CompletableFuture<HolderLookup.Provider> lookupProvider;
     private final String modId;
     private final LanguageProvider languageProvider;
     private final MusicTriggerProvider musicTriggerProvider;
@@ -25,14 +27,15 @@ public abstract class MusicTriggerResourcePackProvider implements DataProvider {
 
     public MusicTriggerResourcePackProvider(GatherDataEvent event, String modId) {
         this.output = event.getGenerator().getPackOutput();
+        this.lookupProvider = event.getLookupProvider();
         this.modId = modId;
         languageProvider = new LanguageProvider(output, modId, "en_us") {
             @Override
             protected void addTranslations() {}
         };
-        musicTriggerProvider = new MusicTriggerProvider(output, modId) {
+        musicTriggerProvider = new MusicTriggerProvider(output, event.getLookupProvider(), modId) {
             @Override
-            public void generate() {}
+            public void generate(HolderLookup.Provider registries) {}
         };
         soundDefinitionsProvider = new SoundsJsonProvider(output, modId);
         event.addProvider(this);
@@ -40,8 +43,10 @@ public abstract class MusicTriggerResourcePackProvider implements DataProvider {
 
     @Override
     public CompletableFuture<?> run(CachedOutput cache) {
-        generate();
-        return CompletableFuture.allOf(languageProvider.run(cache), musicTriggerProvider.run(cache), soundDefinitionsProvider.run(cache));
+        return lookupProvider.thenCompose(provider -> {
+            generate(provider);
+            return CompletableFuture.allOf(languageProvider.run(cache), musicTriggerProvider.run(cache), soundDefinitionsProvider.run(cache));
+        });
     }
 
     @Override
@@ -49,7 +54,7 @@ public abstract class MusicTriggerResourcePackProvider implements DataProvider {
         return "Music Trigger Resource Packs for mod: " + modId;
     }
 
-    protected abstract void generate();
+    protected abstract void generate(HolderLookup.Provider provider);
 
     public void add(String name, String displayName, UnaryOperator<SoundDefinition> soundDefinitionOperator, UnaryOperator<SoundDefinition.Sound> soundOperator, UnaryOperator<MusicTriggerBuilder> musicTriggerOperator) {
         Identifier location = Identifier.fromNamespaceAndPath(modId, name);

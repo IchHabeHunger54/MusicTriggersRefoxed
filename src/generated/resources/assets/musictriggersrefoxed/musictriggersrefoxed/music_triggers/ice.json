@@ -1,0 +1,10 @@
+{
+  "location": "musictriggersrefoxed:music.ice",
+  "playing_conditions": [
+    {
+      "type": "musictriggersrefoxed:biome",
+      "biomes": "#c:is_cold/overworld"
+    }
+  ],
+  "priority": 10.0
+}

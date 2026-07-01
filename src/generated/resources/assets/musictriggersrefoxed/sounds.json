@@ -7,6 +7,62 @@
       }
     ]
   },
+  "music.crimson": {
+    "sounds": [
+      {
+        "name": "musictriggersrefoxed:crimson",
+        "stream": true
+      }
+    ]
+  },
+  "music.desert": {
+    "sounds": [
+      {
+        "name": "musictriggersrefoxed:desert",
+        "stream": true
+      }
+    ]
+  },
+  "music.high_wind": {
+    "sounds": [
+      {
+        "name": "musictriggersrefoxed:high_wind",
+        "stream": true
+      }
+    ]
+  },
+  "music.ice": {
+    "sounds": [
+      {
+        "name": "musictriggersrefoxed:ice",
+        "stream": true
+      }
+    ]
+  },
+  "music.jungle": {
+    "sounds": [
+      {
+        "name": "musictriggersrefoxed:jungle",
+        "stream": true
+      }
+    ]
+  },
+  "music.mushrooms": {
+    "sounds": [
+      {
+        "name": "musictriggersrefoxed:mushrooms",
+        "stream": true
+      }
+    ]
+  },
+  "music.ocean": {
+    "sounds": [
+      {
+        "name": "musictriggersrefoxed:ocean",
+        "stream": true
+      }
+    ]
+  },
   "music.overworld_day": {
     "sounds": [
       {

@@ -1,0 +1,10 @@
+{
+  "location": "musictriggersrefoxed:music.desert",
+  "playing_conditions": [
+    {
+      "type": "musictriggersrefoxed:biome",
+      "biomes": "#c:is_desert"
+    }
+  ],
+  "priority": 10.0
+}
