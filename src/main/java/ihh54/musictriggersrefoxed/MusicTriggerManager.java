@@ -14,7 +14,7 @@ import java.util.List;
 import java.util.Map;
 
 public final class MusicTriggerManager extends SimpleJsonResourceReloadListener<MusicTrigger> {
-    public static final Identifier ID = Identifier.fromNamespaceAndPath(MusicTriggersRefoxed.MOD_ID, "music_triggers");
+    public static final Identifier ID = MusicTriggersRefoxed.id("music_triggers");
     public static final MusicTriggerManager INSTANCE = new MusicTriggerManager();
     private final List<MusicTrigger> triggers = new ArrayList<>();
 
@@ -27,7 +27,6 @@ public final class MusicTriggerManager extends SimpleJsonResourceReloadListener<
         triggers.clear();
         triggers.addAll(preparations.values());
         triggers.sort(Comparator.comparing(MusicTrigger::priority));
-        System.out.println("hi");
     }
 
     @Nullable

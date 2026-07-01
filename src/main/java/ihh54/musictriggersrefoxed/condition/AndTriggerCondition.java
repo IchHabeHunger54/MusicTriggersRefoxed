@@ -8,7 +8,7 @@ import net.minecraft.resources.Identifier;
 import java.util.List;
 
 public record AndTriggerCondition(List<TriggerCondition> conditions) implements TriggerCondition {
-    public static final Identifier ID = Identifier.fromNamespaceAndPath(MusicTriggersRefoxed.MOD_ID, "and");
+    public static final Identifier ID = MusicTriggersRefoxed.id("and");
     public static final MapCodec<AndTriggerCondition> CODEC = RecordCodecBuilder.mapCodec(inst -> inst.group(
         TriggerCondition.CODEC.listOf().fieldOf("conditions").forGetter(AndTriggerCondition::conditions)
     ).apply(inst, AndTriggerCondition::new));

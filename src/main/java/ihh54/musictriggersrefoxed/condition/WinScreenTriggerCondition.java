@@ -8,7 +8,7 @@ import net.minecraft.resources.Identifier;
 
 public record WinScreenTriggerCondition() implements TriggerCondition {
     public static final WinScreenTriggerCondition INSTANCE = new WinScreenTriggerCondition();
-    public static final Identifier ID = Identifier.fromNamespaceAndPath(MusicTriggersRefoxed.MOD_ID, "win_screen");
+    public static final Identifier ID = MusicTriggersRefoxed.id("win_screen");
     public static final MapCodec<WinScreenTriggerCondition> CODEC = MapCodec.unit(INSTANCE);
 
     @Override

@@ -9,6 +9,7 @@ import ihh54.musictriggersrefoxed.condition.OrTriggerCondition;
 import ihh54.musictriggersrefoxed.condition.WinScreenTriggerCondition;
 import ihh54.musictriggersrefoxed.condition.TriggerConditionRegistry;
 import ihh54.musictriggersrefoxed.data.MtrMusicTriggerResourcePackProvider;
+import net.minecraft.resources.Identifier;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -31,6 +32,10 @@ public class MusicTriggersRefoxed {
         bus.addListener(GatherDataEvent.Client.class, this::gatherDataClient);
         bus.addListener(InitializeClientRegistriesEvent.class, this::initializeClientRegistries);
         NeoForge.EVENT_BUS.addListener(PlaySoundEvent.class, this::playSound);
+    }
+
+    public static Identifier id(String path) {
+        return Identifier.fromNamespaceAndPath(MOD_ID, path);
     }
 
     private void addClientReloadListeners(AddClientReloadListenersEvent event) {

@@ -7,7 +7,7 @@ import net.minecraft.resources.Identifier;
 
 public record MainMenuTriggerCondition() implements TriggerCondition {
     public static final MainMenuTriggerCondition INSTANCE = new MainMenuTriggerCondition();
-    public static final Identifier ID = Identifier.fromNamespaceAndPath(MusicTriggersRefoxed.MOD_ID, "main_menu");
+    public static final Identifier ID = MusicTriggersRefoxed.id("main_menu");
     public static final MapCodec<MainMenuTriggerCondition> CODEC = MapCodec.unit(INSTANCE);
 
     @Override
