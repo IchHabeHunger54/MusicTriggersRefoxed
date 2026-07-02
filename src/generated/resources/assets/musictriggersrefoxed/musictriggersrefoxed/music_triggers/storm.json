@@ -1,0 +1,10 @@
+{
+  "location": "musictriggersrefoxed:music.storm",
+  "playing_conditions": [
+    {
+      "type": "musictriggersrefoxed:weather",
+      "weather": "thunder"
+    }
+  ],
+  "priority": 10.0
+}

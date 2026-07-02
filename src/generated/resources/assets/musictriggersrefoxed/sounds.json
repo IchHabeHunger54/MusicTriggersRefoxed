@@ -55,6 +55,14 @@
       }
     ]
   },
+  "music.morning_rain": {
+    "sounds": [
+      {
+        "name": "musictriggersrefoxed:morning_rain",
+        "stream": true
+      }
+    ]
+  },
   "music.mushrooms": {
     "sounds": [
       {
@@ -91,6 +99,22 @@
     "sounds": [
       {
         "name": "musictriggersrefoxed:overworld_night",
+        "stream": true
+      }
+    ]
+  },
+  "music.rain": {
+    "sounds": [
+      {
+        "name": "musictriggersrefoxed:rain",
+        "stream": true
+      }
+    ]
+  },
+  "music.storm": {
+    "sounds": [
+      {
+        "name": "musictriggersrefoxed:storm",
         "stream": true
       }
     ]

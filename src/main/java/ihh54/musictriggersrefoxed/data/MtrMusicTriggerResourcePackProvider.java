@@ -9,6 +9,7 @@ import ihh54.musictriggersrefoxed.condition.MainMenuTriggerCondition;
 import ihh54.musictriggersrefoxed.condition.NotTriggerCondition;
 import ihh54.musictriggersrefoxed.condition.OrTriggerCondition;
 import ihh54.musictriggersrefoxed.condition.UnderwaterTriggerCondition;
+import ihh54.musictriggersrefoxed.condition.WeatherTriggerCondition;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
@@ -22,7 +23,7 @@ import java.util.Arrays;
 import java.util.Optional;
 import java.util.function.UnaryOperator;
 
-public class MtrMusicTriggerResourcePackProvider extends MusicTriggerResourcePackProvider {
+public final class MtrMusicTriggerResourcePackProvider extends MusicTriggerResourcePackProvider {
     public MtrMusicTriggerResourcePackProvider(GatherDataEvent event) {
         super(event, MusicTriggersRefoxed.MOD_ID);
     }
@@ -33,7 +34,7 @@ public class MtrMusicTriggerResourcePackProvider extends MusicTriggerResourcePac
             .priority(100)
             .condition(MainMenuTriggerCondition.INSTANCE));
         add("underground", "Scott Lloyd Shelly - Underground", trigger -> trigger
-            .priority(20)
+            .priority(30)
             .condition(new DimensionTriggerCondition(Level.OVERWORLD))
             .condition(new HeightTriggerCondition(Optional.empty(), Optional.of(56.)))
             .condition(new OrTriggerCondition(
@@ -41,35 +42,46 @@ public class MtrMusicTriggerResourcePackProvider extends MusicTriggerResourcePac
                 new NotTriggerCondition(UnderwaterTriggerCondition.INSTANCE),
                 new NotTriggerCondition(biomeTriggerCondition(Tags.Biomes.IS_OCEAN)))));
         add("jungle_night", "Scott Lloyd Shelly - Jungle Night", trigger -> trigger
-            .priority(15)
+            .priority(25)
             .condition(biomeTriggerCondition(Tags.Biomes.IS_JUNGLE))
             .condition(new DaytimeTriggerCondition(13500, 22500)));
         add("ocean_night", "Scott Lloyd Shelly - Ocean Night", trigger -> trigger
-            .priority(15)
+            .priority(25)
             .condition(biomeTriggerCondition(Tags.Biomes.IS_OCEAN))
             .condition(new DaytimeTriggerCondition(13500, 22500)));
         add("high_wind", "Scott Lloyd Shelly - High Wind", trigger -> trigger
-            .priority(15)
+            .priority(25)
             .condition(biomeTriggerCondition(Tags.Biomes.IS_MOUNTAIN))
-            .condition(new NotTriggerCondition(new DaytimeTriggerCondition(13500, 22500))));
+            .condition(new NotTriggerCondition(new DaytimeTriggerCondition(13500, 22500)))
+            .condition(new WeatherTriggerCondition(WeatherTriggerCondition.Weather.CLEAR)));
         add("jungle", "Scott Lloyd Shelly - Jungle", trigger -> trigger
-            .priority(10)
+            .priority(20)
             .condition(biomeTriggerCondition(Tags.Biomes.IS_JUNGLE)));
         add("ocean", "Scott Lloyd Shelly - Ocean", trigger -> trigger
-            .priority(10)
+            .priority(20)
             .condition(biomeTriggerCondition(Tags.Biomes.IS_OCEAN)));
         add("ice", "Scott Lloyd Shelly - Ice", trigger -> trigger
-            .priority(10)
+            .priority(20)
             .condition(biomeTriggerCondition(Tags.Biomes.IS_ICY)));
         add("desert", "Scott Lloyd Shelly - Desert", trigger -> trigger
-            .priority(10)
+            .priority(20)
             .condition(biomeTriggerCondition(Tags.Biomes.IS_DESERT)));
         add("mushrooms", "Scott Lloyd Shelly - Mushrooms", trigger -> trigger
-            .priority(10)
+            .priority(20)
             .condition(biomeTriggerCondition(Tags.Biomes.IS_MUSHROOM)));
         add("crimson", "Scott Lloyd Shelly - Crimson", trigger -> trigger
-            .priority(10)
+            .priority(20)
             .condition(biomeTriggerCondition(Tags.Biomes.IS_NETHER_FOREST)));
+        add("morning_rain", "Scott Lloyd Shelly - Morning Rain", trigger -> trigger
+            .priority(15)
+            .condition(new WeatherTriggerCondition(WeatherTriggerCondition.Weather.RAIN))
+            .condition(new DaytimeTriggerCondition(22500, 24000)));
+        add("rain", "Scott Lloyd Shelly - Rain", trigger -> trigger
+            .priority(10)
+            .condition(new WeatherTriggerCondition(WeatherTriggerCondition.Weather.RAIN)));
+        add("storm", "Scott Lloyd Shelly - Storm", trigger -> trigger
+            .priority(10)
+            .condition(new WeatherTriggerCondition(WeatherTriggerCondition.Weather.THUNDER)));
         add("overworld_night", "Scott Lloyd Shelly - Overworld Night", trigger -> trigger
             .priority(5)
             .condition(new DimensionTriggerCondition(Level.OVERWORLD))
@@ -82,13 +94,10 @@ public class MtrMusicTriggerResourcePackProvider extends MusicTriggerResourcePac
             .condition(new DimensionTriggerCondition(Level.NETHER)));
         //TODO Boss 2: Wither
         //TODO Boss 3: Ender Dragon
-        //TODO Rain: Weather Rain
         //TODO Alternate Day: Day and Overworld
         //TODO Alternate Underground: y < 56
         //TODO Goblin Army: Raid
         //TODO Town Day: Day and Village
-        //TODO Storm: Thunderstorm
-        //TODO Morning Rain: Early Day and Rain
         //TODO Town Night: Night and Village
         //TODO Journey's End: Credits
     }

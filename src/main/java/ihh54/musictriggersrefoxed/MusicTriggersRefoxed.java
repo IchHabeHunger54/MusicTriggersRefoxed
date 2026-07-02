@@ -9,6 +9,7 @@ import ihh54.musictriggersrefoxed.condition.MainMenuTriggerCondition;
 import ihh54.musictriggersrefoxed.condition.NotTriggerCondition;
 import ihh54.musictriggersrefoxed.condition.OrTriggerCondition;
 import ihh54.musictriggersrefoxed.condition.UnderwaterTriggerCondition;
+import ihh54.musictriggersrefoxed.condition.WeatherTriggerCondition;
 import ihh54.musictriggersrefoxed.condition.WinScreenTriggerCondition;
 import ihh54.musictriggersrefoxed.condition.TriggerConditionRegistry;
 import ihh54.musictriggersrefoxed.data.MtrMusicTriggerResourcePackProvider;
@@ -29,7 +30,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 @Mod(value = MusicTriggersRefoxed.MOD_ID, dist = Dist.CLIENT)
-public class MusicTriggersRefoxed {
+public final class MusicTriggersRefoxed {
     public static final String MOD_ID = "musictriggersrefoxed";
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
@@ -63,8 +64,9 @@ public class MusicTriggersRefoxed {
         TriggerConditionRegistry.register(MainMenuTriggerCondition.ID, MainMenuTriggerCondition.CODEC);
         TriggerConditionRegistry.register(NotTriggerCondition.ID, NotTriggerCondition.CODEC);
         TriggerConditionRegistry.register(OrTriggerCondition.ID, OrTriggerCondition.CODEC);
-        TriggerConditionRegistry.register(WinScreenTriggerCondition.ID, WinScreenTriggerCondition.CODEC);
         TriggerConditionRegistry.register(UnderwaterTriggerCondition.ID, UnderwaterTriggerCondition.CODEC);
+        TriggerConditionRegistry.register(WeatherTriggerCondition.ID, WeatherTriggerCondition.CODEC);
+        TriggerConditionRegistry.register(WinScreenTriggerCondition.ID, WinScreenTriggerCondition.CODEC);
     }
 
     private void tick(ClientTickEvent.Post event) {

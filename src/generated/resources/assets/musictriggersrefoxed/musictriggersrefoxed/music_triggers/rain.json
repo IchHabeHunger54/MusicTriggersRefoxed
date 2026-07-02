@@ -1,0 +1,10 @@
+{
+  "location": "musictriggersrefoxed:music.rain",
+  "playing_conditions": [
+    {
+      "type": "musictriggersrefoxed:weather",
+      "weather": "rain"
+    }
+  ],
+  "priority": 10.0
+}

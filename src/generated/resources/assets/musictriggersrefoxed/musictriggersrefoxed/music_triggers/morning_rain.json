@@ -1,0 +1,15 @@
+{
+  "location": "musictriggersrefoxed:music.morning_rain",
+  "playing_conditions": [
+    {
+      "type": "musictriggersrefoxed:weather",
+      "weather": "rain"
+    },
+    {
+      "type": "musictriggersrefoxed:daytime",
+      "max": 24000,
+      "min": 22500
+    }
+  ],
+  "priority": 15.0
+}
