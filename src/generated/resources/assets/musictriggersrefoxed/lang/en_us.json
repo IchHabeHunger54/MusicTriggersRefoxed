@@ -1,20 +1,8 @@
 {
-  "musictriggersrefoxed.music.corruption": "Scott Lloyd Shelly - Corruption",
-  "musictriggersrefoxed.music.crimson": "Scott Lloyd Shelly - Crimson",
-  "musictriggersrefoxed.music.desert": "Scott Lloyd Shelly - Desert",
-  "musictriggersrefoxed.music.high_wind": "Scott Lloyd Shelly - High Wind",
-  "musictriggersrefoxed.music.ice": "Scott Lloyd Shelly - Ice",
-  "musictriggersrefoxed.music.jungle": "Scott Lloyd Shelly - Jungle",
-  "musictriggersrefoxed.music.jungle_night": "Scott Lloyd Shelly - Jungle Night",
-  "musictriggersrefoxed.music.morning_rain": "Scott Lloyd Shelly - Morning Rain",
-  "musictriggersrefoxed.music.mushrooms": "Scott Lloyd Shelly - Mushrooms",
-  "musictriggersrefoxed.music.ocean": "Scott Lloyd Shelly - Ocean",
-  "musictriggersrefoxed.music.ocean_night": "Scott Lloyd Shelly - Ocean Night",
-  "musictriggersrefoxed.music.overworld_day": "Scott Lloyd Shelly - Overworld Day",
-  "musictriggersrefoxed.music.overworld_night": "Scott Lloyd Shelly - Overworld Night",
-  "musictriggersrefoxed.music.rain": "Scott Lloyd Shelly - Rain",
-  "musictriggersrefoxed.music.storm": "Scott Lloyd Shelly - Storm",
-  "musictriggersrefoxed.music.title_screen": "Scott Lloyd Shelly - Title Screen",
-  "musictriggersrefoxed.music.underground": "Scott Lloyd Shelly - Underground",
-  "musictriggersrefoxed.music.underworld": "Scott Lloyd Shelly - Underworld"
+  "config.musictriggersrefoxed.extra_logging": "Extra Logging",
+  "config.musictriggersrefoxed.extra_logging.tooltip": "Whether additional information will be logged. Set this to true if you are developing a music pack.",
+  "config.musictriggersrefoxed.ignore_empty_music": "Ignore Empty Music",
+  "config.musictriggersrefoxed.ignore_empty_music.tooltip": "Whether music will always be played, even if vanilla explicitly disables it (e.g. in Pale Forests).",
+  "config.musictriggersrefoxed.play_continuously": "Play Continuously",
+  "config.musictriggersrefoxed.play_continuously.tooltip": "Whether music will always be played, ignoring vanilla's timing. If false, will play music only when vanilla would also play music."
 }

@@ -23,15 +23,19 @@ public final class MtrMusicManager {
     private MtrMusicManager() {}
 
     public void tick() {
+        Minecraft mc = Minecraft.getInstance();
+        if (MtrConfig.PLAY_CONTINUOUSLY.get()) {
+            mc.getMusicManager().nextSongDelay = 0;
+        }
         if (fadeOuts.isEmpty()) return;
         for (MusicSoundInstance sound : fadeOuts) {
             sound.tickFadeOut();
             if (sound.getVolume() <= 0) {
-                Minecraft.getInstance().getSoundManager().stop(sound);
+                mc.getSoundManager().stop(sound);
             }
         }
         fadeOuts.removeIf(sound -> sound.getVolume() <= 0);
-        Minecraft.getInstance().getSoundManager().refreshCategoryVolume(SoundSource.MASTER);
+        mc.getSoundManager().refreshCategoryVolume(SoundSource.MASTER);
     }
 
     @Nullable
@@ -50,8 +54,10 @@ public final class MtrMusicManager {
         if (sound == null) return;
         Music music = ClientHooks.selectMusic(mc.getSituationalMusic(), currentSound);
         if (music != null && !sound.getIdentifier().equals(music.sound().getKey().identifier())) return;
-        if (music == null) {
-            MusicTriggersRefoxed.LOGGER.debug("Canceling playing of music because music selected by Minecraft was empty");
+        if (music == null && !MtrConfig.IGNORE_EMPTY_MUSIC.get()) {
+            if (MtrConfig.EXTRA_LOGGING.get()) {
+                MusicTriggersRefoxed.LOGGER.debug("Canceling playing of music because music selected by Minecraft was empty");
+            }
             fadeOuts.add(currentSound);
             currentTrigger = null;
             currentSound = null;
@@ -60,12 +66,16 @@ public final class MtrMusicManager {
         }
         MusicTrigger trigger = MusicTriggerManager.INSTANCE.getSituationalMusic();
         if (currentTrigger != null && trigger != null && currentTrigger.location().equals(trigger.location())) {
-            MusicTriggersRefoxed.LOGGER.debug("Continuing music {}", currentSound.getIdentifier());
+            if (MtrConfig.EXTRA_LOGGING.get()) {
+                MusicTriggersRefoxed.LOGGER.debug("Continuing music {}", currentSound.getIdentifier());
+            }
             event.setSound(null);
             return;
         }
         if (currentSound != null) {
-            MusicTriggersRefoxed.LOGGER.debug("Stopping music {}", currentSound.getIdentifier());
+            if (MtrConfig.EXTRA_LOGGING.get()) {
+                MusicTriggersRefoxed.LOGGER.debug("Stopping music {}", currentSound.getIdentifier());
+            }
             fadeOuts.add(currentSound);
             currentTrigger = null;
             currentSound = null;
@@ -74,7 +84,9 @@ public final class MtrMusicManager {
         if (trigger != null) {
             currentTrigger = trigger;
             currentSound = trigger.createSoundInstance();
-            MusicTriggersRefoxed.LOGGER.debug("Starting music {}", currentSound.getIdentifier());
+            if (MtrConfig.EXTRA_LOGGING.get()) {
+                MusicTriggersRefoxed.LOGGER.debug("Starting music {}", currentSound.getIdentifier());
+            }
             event.setSound(currentSound);
         } else {
             currentTrigger = null;

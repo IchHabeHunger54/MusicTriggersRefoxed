@@ -12,12 +12,14 @@ import ihh54.musictriggersrefoxed.condition.UnderwaterTriggerCondition;
 import ihh54.musictriggersrefoxed.condition.WeatherTriggerCondition;
 import ihh54.musictriggersrefoxed.condition.WinScreenTriggerCondition;
 import ihh54.musictriggersrefoxed.condition.TriggerConditionRegistry;
+import ihh54.musictriggersrefoxed.data.MtrLanguageProvider;
 import ihh54.musictriggersrefoxed.data.MtrMusicTriggerResourcePackProvider;
 import net.minecraft.resources.Identifier;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.client.event.AddClientReloadListenersEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.InitializeClientRegistriesEvent;
@@ -36,6 +38,7 @@ public final class MusicTriggersRefoxed {
 
     public MusicTriggersRefoxed(IEventBus bus, ModContainer container) {
         container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
+        container.registerConfig(ModConfig.Type.CLIENT, MtrConfig.SPEC);
         bus.addListener(AddClientReloadListenersEvent.class, this::addClientReloadListeners);
         bus.addListener(GatherDataEvent.Client.class, this::gatherDataClient);
         bus.addListener(InitializeClientRegistriesEvent.class, this::initializeClientRegistries);
@@ -52,6 +55,7 @@ public final class MusicTriggersRefoxed {
     }
 
     private void gatherDataClient(GatherDataEvent.Client event) {
+        event.addProvider(new MtrLanguageProvider(event.getGenerator().getPackOutput()));
         new MtrMusicTriggerResourcePackProvider(event);
     }
 
