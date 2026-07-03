@@ -1,0 +1,9 @@
+{
+  "location": "terrariamusic:music.journeys_end_credits",
+  "playing_conditions": [
+    {
+      "type": "musictriggersrefoxed:win_screen"
+    }
+  ],
+  "priority": 100.0
+}

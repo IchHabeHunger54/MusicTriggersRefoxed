@@ -9,6 +9,7 @@ import ihh54.musictriggersrefoxed.condition.NotTriggerCondition;
 import ihh54.musictriggersrefoxed.condition.OrTriggerCondition;
 import ihh54.musictriggersrefoxed.condition.UnderwaterTriggerCondition;
 import ihh54.musictriggersrefoxed.condition.WeatherTriggerCondition;
+import ihh54.musictriggersrefoxed.condition.WinScreenTriggerCondition;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
@@ -32,6 +33,9 @@ public final class MtrMusicTriggerResourcePackProvider extends MusicTriggerResou
         add("title_screen", "Scott Lloyd Shelly - Title Screen", trigger -> trigger
             .priority(100)
             .condition(MainMenuTriggerCondition.INSTANCE));
+        add("journeys_end_credits", "Scott Lloyd Shelly - Journey's End - Credits", trigger -> trigger
+            .priority(100)
+            .condition(WinScreenTriggerCondition.INSTANCE));
         add("underground", "Scott Lloyd Shelly - Underground", trigger -> trigger
             .priority(30)
             .condition(new DimensionTriggerCondition(Level.OVERWORLD))
@@ -99,7 +103,6 @@ public final class MtrMusicTriggerResourcePackProvider extends MusicTriggerResou
         //TODO Goblin Army: Raid
         //TODO Town Day: Day and Village
         //TODO Town Night: Night and Village
-        //TODO Journey's End: Credits
     }
 
     private void add(String name, String displayName, UnaryOperator<MusicTriggerBuilder> builder) {

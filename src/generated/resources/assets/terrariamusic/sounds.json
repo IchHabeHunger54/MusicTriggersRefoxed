@@ -39,6 +39,14 @@
       }
     ]
   },
+  "music.journeys_end_credits": {
+    "sounds": [
+      {
+        "name": "terrariamusic:journeys_end_credits",
+        "stream": true
+      }
+    ]
+  },
   "music.jungle": {
     "sounds": [
       {
