@@ -1,9 +1,9 @@
 {
-  "location": "musictriggersrefoxed:music.rain",
+  "location": "terrariamusic:music.storm",
   "playing_conditions": [
     {
       "type": "musictriggersrefoxed:weather",
-      "weather": "rain"
+      "weather": "thunder"
     }
   ],
   "priority": 10.0

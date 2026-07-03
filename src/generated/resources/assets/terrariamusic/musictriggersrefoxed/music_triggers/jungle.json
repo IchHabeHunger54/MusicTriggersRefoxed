@@ -1,10 +1,10 @@
 {
-  "location": "musictriggersrefoxed:music.mushrooms",
+  "location": "terrariamusic:music.jungle",
   "playing_conditions": [
     {
       "type": "musictriggersrefoxed:biome",
       "biomes": [
-        "#c:is_mushroom"
+        "#c:is_jungle"
       ]
     }
   ],

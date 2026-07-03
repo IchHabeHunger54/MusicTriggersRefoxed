@@ -1,6 +1,5 @@
 package ihh54.musictriggersrefoxed.data;
 
-import ihh54.musictriggersrefoxed.MusicTriggersRefoxed;
 import ihh54.musictriggersrefoxed.condition.BiomeTriggerCondition;
 import ihh54.musictriggersrefoxed.condition.DaytimeTriggerCondition;
 import ihh54.musictriggersrefoxed.condition.DimensionTriggerCondition;
@@ -25,7 +24,7 @@ import java.util.function.UnaryOperator;
 
 public final class MtrMusicTriggerResourcePackProvider extends MusicTriggerResourcePackProvider {
     public MtrMusicTriggerResourcePackProvider(GatherDataEvent event) {
-        super(event, MusicTriggersRefoxed.MOD_ID);
+        super(event, "terrariamusic", "Adds responsive music from the game Terraria by Re-Logic.");
     }
 
     @Override
@@ -49,11 +48,6 @@ public final class MtrMusicTriggerResourcePackProvider extends MusicTriggerResou
             .priority(25)
             .condition(biomeTriggerCondition(Tags.Biomes.IS_OCEAN))
             .condition(new DaytimeTriggerCondition(13500, 22500)));
-        add("high_wind", "Scott Lloyd Shelly - High Wind", trigger -> trigger
-            .priority(25)
-            .condition(biomeTriggerCondition(Tags.Biomes.IS_MOUNTAIN))
-            .condition(new NotTriggerCondition(new DaytimeTriggerCondition(13500, 22500)))
-            .condition(new WeatherTriggerCondition(WeatherTriggerCondition.Weather.CLEAR)));
         add("jungle", "Scott Lloyd Shelly - Jungle", trigger -> trigger
             .priority(20)
             .condition(biomeTriggerCondition(Tags.Biomes.IS_JUNGLE)));
@@ -62,7 +56,8 @@ public final class MtrMusicTriggerResourcePackProvider extends MusicTriggerResou
             .condition(biomeTriggerCondition(Tags.Biomes.IS_OCEAN)));
         add("ice", "Scott Lloyd Shelly - Ice", trigger -> trigger
             .priority(20)
-            .condition(biomeTriggerCondition(Tags.Biomes.IS_ICY)));
+            .condition(biomeTriggerCondition(Tags.Biomes.IS_ICY))
+            .condition(new NotTriggerCondition(biomeTriggerCondition(Tags.Biomes.IS_OCEAN))));
         add("desert", "Scott Lloyd Shelly - Desert", trigger -> trigger
             .priority(20)
             .condition(biomeTriggerCondition(Tags.Biomes.IS_DESERT)));
@@ -82,6 +77,11 @@ public final class MtrMusicTriggerResourcePackProvider extends MusicTriggerResou
         add("storm", "Scott Lloyd Shelly - Storm", trigger -> trigger
             .priority(10)
             .condition(new WeatherTriggerCondition(WeatherTriggerCondition.Weather.THUNDER)));
+        add("high_wind", "Scott Lloyd Shelly - High Wind", trigger -> trigger
+            .priority(10)
+            .condition(biomeTriggerCondition(Tags.Biomes.IS_MOUNTAIN))
+            .condition(new NotTriggerCondition(new DaytimeTriggerCondition(13500, 22500)))
+            .condition(new WeatherTriggerCondition(WeatherTriggerCondition.Weather.CLEAR)));
         add("overworld_night", "Scott Lloyd Shelly - Overworld Night", trigger -> trigger
             .priority(5)
             .condition(new DimensionTriggerCondition(Level.OVERWORLD))

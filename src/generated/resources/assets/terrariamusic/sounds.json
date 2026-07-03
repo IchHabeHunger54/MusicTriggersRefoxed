@@ -2,7 +2,7 @@
   "music.corruption": {
     "sounds": [
       {
-        "name": "musictriggersrefoxed:corruption",
+        "name": "terrariamusic:corruption",
         "stream": true
       }
     ]
@@ -10,7 +10,7 @@
   "music.crimson": {
     "sounds": [
       {
-        "name": "musictriggersrefoxed:crimson",
+        "name": "terrariamusic:crimson",
         "stream": true
       }
     ]
@@ -18,7 +18,7 @@
   "music.desert": {
     "sounds": [
       {
-        "name": "musictriggersrefoxed:desert",
+        "name": "terrariamusic:desert",
         "stream": true
       }
     ]
@@ -26,7 +26,7 @@
   "music.high_wind": {
     "sounds": [
       {
-        "name": "musictriggersrefoxed:high_wind",
+        "name": "terrariamusic:high_wind",
         "stream": true
       }
     ]
@@ -34,7 +34,7 @@
   "music.ice": {
     "sounds": [
       {
-        "name": "musictriggersrefoxed:ice",
+        "name": "terrariamusic:ice",
         "stream": true
       }
     ]
@@ -42,7 +42,7 @@
   "music.jungle": {
     "sounds": [
       {
-        "name": "musictriggersrefoxed:jungle",
+        "name": "terrariamusic:jungle",
         "stream": true
       }
     ]
@@ -50,7 +50,7 @@
   "music.jungle_night": {
     "sounds": [
       {
-        "name": "musictriggersrefoxed:jungle_night",
+        "name": "terrariamusic:jungle_night",
         "stream": true
       }
     ]
@@ -58,7 +58,7 @@
   "music.morning_rain": {
     "sounds": [
       {
-        "name": "musictriggersrefoxed:morning_rain",
+        "name": "terrariamusic:morning_rain",
         "stream": true
       }
     ]
@@ -66,7 +66,7 @@
   "music.mushrooms": {
     "sounds": [
       {
-        "name": "musictriggersrefoxed:mushrooms",
+        "name": "terrariamusic:mushrooms",
         "stream": true
       }
     ]
@@ -74,7 +74,7 @@
   "music.ocean": {
     "sounds": [
       {
-        "name": "musictriggersrefoxed:ocean",
+        "name": "terrariamusic:ocean",
         "stream": true
       }
     ]
@@ -82,7 +82,7 @@
   "music.ocean_night": {
     "sounds": [
       {
-        "name": "musictriggersrefoxed:ocean_night",
+        "name": "terrariamusic:ocean_night",
         "stream": true
       }
     ]
@@ -90,7 +90,7 @@
   "music.overworld_day": {
     "sounds": [
       {
-        "name": "musictriggersrefoxed:overworld_day",
+        "name": "terrariamusic:overworld_day",
         "stream": true
       }
     ]
@@ -98,7 +98,7 @@
   "music.overworld_night": {
     "sounds": [
       {
-        "name": "musictriggersrefoxed:overworld_night",
+        "name": "terrariamusic:overworld_night",
         "stream": true
       }
     ]
@@ -106,7 +106,7 @@
   "music.rain": {
     "sounds": [
       {
-        "name": "musictriggersrefoxed:rain",
+        "name": "terrariamusic:rain",
         "stream": true
       }
     ]
@@ -114,7 +114,7 @@
   "music.storm": {
     "sounds": [
       {
-        "name": "musictriggersrefoxed:storm",
+        "name": "terrariamusic:storm",
         "stream": true
       }
     ]
@@ -122,7 +122,7 @@
   "music.title_screen": {
     "sounds": [
       {
-        "name": "musictriggersrefoxed:title_screen",
+        "name": "terrariamusic:title_screen",
         "stream": true
       }
     ]
@@ -130,7 +130,7 @@
   "music.underground": {
     "sounds": [
       {
-        "name": "musictriggersrefoxed:underground",
+        "name": "terrariamusic:underground",
         "stream": true
       }
     ]
@@ -138,7 +138,7 @@
   "music.underworld": {
     "sounds": [
       {
-        "name": "musictriggersrefoxed:underworld",
+        "name": "terrariamusic:underworld",
         "stream": true
       }
     ]

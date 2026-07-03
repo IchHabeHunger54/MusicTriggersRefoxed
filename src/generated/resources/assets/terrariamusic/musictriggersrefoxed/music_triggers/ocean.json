@@ -1,10 +1,10 @@
 {
-  "location": "musictriggersrefoxed:music.desert",
+  "location": "terrariamusic:music.ocean",
   "playing_conditions": [
     {
       "type": "musictriggersrefoxed:biome",
       "biomes": [
-        "#c:is_desert"
+        "#c:is_ocean"
       ]
     }
   ],

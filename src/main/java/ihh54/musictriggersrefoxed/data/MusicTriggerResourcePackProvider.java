@@ -2,11 +2,17 @@ package ihh54.musictriggersrefoxed.data;
 
 import com.google.gson.JsonObject;
 import ihh54.musictriggersrefoxed.mixin.SoundDefinitionAccessor;
+import net.minecraft.SharedConstants;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
 import net.minecraft.data.PackOutput;
+import net.minecraft.data.metadata.PackMetadataGenerator;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+import net.minecraft.server.packs.PackType;
+import net.minecraft.server.packs.metadata.pack.PackMetadataSection;
+import net.minecraft.util.InclusiveRange;
 import net.neoforged.neoforge.common.data.LanguageProvider;
 import net.neoforged.neoforge.common.data.SoundDefinition;
 import net.neoforged.neoforge.common.data.SoundDefinitionsProvider;
@@ -21,14 +27,18 @@ public abstract class MusicTriggerResourcePackProvider implements DataProvider {
     private final PackOutput output;
     private final CompletableFuture<HolderLookup.Provider> lookupProvider;
     private final String modId;
+    private final String description;
+    private final PackMetadataGenerator packMetadataProvider;
     private final LanguageProvider languageProvider;
     private final MusicTriggerProvider musicTriggerProvider;
     private final SoundsJsonProvider soundDefinitionsProvider;
 
-    public MusicTriggerResourcePackProvider(GatherDataEvent event, String modId) {
+    public MusicTriggerResourcePackProvider(GatherDataEvent event, String modId, String description) {
         this.output = event.getGenerator().getPackOutput();
         this.lookupProvider = event.getLookupProvider();
         this.modId = modId;
+        this.description = description;
+        packMetadataProvider = new PackMetadataGenerator(output);
         languageProvider = new LanguageProvider(output, modId, "en_us") {
             @Override
             protected void addTranslations() {}
@@ -44,8 +54,9 @@ public abstract class MusicTriggerResourcePackProvider implements DataProvider {
     @Override
     public CompletableFuture<?> run(CachedOutput cache) {
         return lookupProvider.thenCompose(provider -> {
+            packMetadataProvider.add(PackMetadataSection.CLIENT_TYPE, new PackMetadataSection(Component.literal(description), new InclusiveRange<>(SharedConstants.getCurrentVersion().packVersion(PackType.CLIENT_RESOURCES))));
             generate(provider);
-            return CompletableFuture.allOf(languageProvider.run(cache), musicTriggerProvider.run(cache), soundDefinitionsProvider.run(cache));
+            return CompletableFuture.allOf(packMetadataProvider.run(cache), languageProvider.run(cache), musicTriggerProvider.run(cache), soundDefinitionsProvider.run(cache));
         });
     }
 
