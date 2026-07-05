@@ -1,7 +1,8 @@
-package ihh54.responsivemusic.condition;
+package ihh54.responsivemusic.api.conditions;
 
 import com.mojang.serialization.MapCodec;
-import ihh54.responsivemusic.ResponsiveMusic;
+import ihh54.responsivemusic.api.ResponsiveMusic;
+import ihh54.responsivemusic.api.TriggerCondition;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.WinScreen;
 import net.minecraft.resources.Identifier;

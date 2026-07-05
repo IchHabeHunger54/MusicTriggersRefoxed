@@ -1,12 +1,17 @@
 package ihh54.responsivemusic;
 
+import ihh54.responsivemusic.api.ResponsiveMusic;
+import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.config.ModConfig;
+import net.neoforged.neoforge.client.gui.ConfigurationScreen;
+import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 public final class RmConfig {
     public static final ModConfigSpec.BooleanValue PLAY_CONTINUOUSLY;
     public static final ModConfigSpec.BooleanValue IGNORE_EMPTY_MUSIC;
     public static final ModConfigSpec.BooleanValue EXTRA_LOGGING;
-    static final ModConfigSpec SPEC;
+    private static final ModConfigSpec SPEC;
 
     static {
         ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
@@ -23,5 +28,10 @@ public final class RmConfig {
             .translation("config." + ResponsiveMusic.MOD_ID + ".extra_logging")
             .define("extra_logging", false);
         SPEC = builder.build();
+    }
+
+    public static void init(ModContainer container) {
+        container.registerConfig(ModConfig.Type.CLIENT, RmConfig.SPEC);
+        container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
     }
 }

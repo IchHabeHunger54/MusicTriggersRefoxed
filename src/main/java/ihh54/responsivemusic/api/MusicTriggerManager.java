@@ -1,4 +1,4 @@
-package ihh54.responsivemusic;
+package ihh54.responsivemusic.api;
 
 import net.minecraft.resources.FileToIdConverter;
 import net.minecraft.resources.Identifier;

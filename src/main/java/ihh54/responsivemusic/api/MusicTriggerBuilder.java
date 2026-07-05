@@ -1,7 +1,5 @@
-package ihh54.responsivemusic.data;
+package ihh54.responsivemusic.api;
 
-import ihh54.responsivemusic.MusicTrigger;
-import ihh54.responsivemusic.condition.TriggerCondition;
 import net.minecraft.resources.Identifier;
 
 import java.util.ArrayList;

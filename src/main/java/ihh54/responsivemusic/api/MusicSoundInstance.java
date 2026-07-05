@@ -1,4 +1,4 @@
-package ihh54.responsivemusic;
+package ihh54.responsivemusic.api;
 
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.client.resources.sounds.SoundInstance;

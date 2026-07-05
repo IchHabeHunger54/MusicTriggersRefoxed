@@ -1,10 +1,8 @@
-package ihh54.responsivemusic.data;
+package ihh54.responsivemusic.api;
 
 import com.google.gson.JsonElement;
 import com.mojang.serialization.DynamicOps;
 import com.mojang.serialization.JsonOps;
-import ihh54.responsivemusic.MusicTrigger;
-import ihh54.responsivemusic.ResponsiveMusic;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;

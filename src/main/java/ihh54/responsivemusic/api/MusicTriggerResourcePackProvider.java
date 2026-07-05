@@ -1,4 +1,4 @@
-package ihh54.responsivemusic.data;
+package ihh54.responsivemusic.api;
 
 import com.google.gson.JsonObject;
 import ihh54.responsivemusic.mixin.SoundDefinitionAccessor;

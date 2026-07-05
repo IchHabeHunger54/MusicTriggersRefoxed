@@ -1,4 +1,4 @@
-package ihh54.responsivemusic.condition;
+package ihh54.responsivemusic.api;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;

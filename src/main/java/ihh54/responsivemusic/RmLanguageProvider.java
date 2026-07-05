@@ -1,6 +1,6 @@
-package ihh54.responsivemusic.data;
+package ihh54.responsivemusic;
 
-import ihh54.responsivemusic.ResponsiveMusic;
+import ihh54.responsivemusic.api.ResponsiveMusic;
 import net.minecraft.data.PackOutput;
 import net.neoforged.neoforge.common.data.LanguageProvider;
 

@@ -1,8 +1,7 @@
-package ihh54.responsivemusic;
+package ihh54.responsivemusic.api;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import ihh54.responsivemusic.condition.TriggerCondition;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.RandomSource;
 

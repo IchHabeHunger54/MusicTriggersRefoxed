@@ -1,4 +1,4 @@
-package ihh54.responsivemusic.condition;
+package ihh54.responsivemusic.api;
 
 import com.mojang.serialization.MapCodec;
 import net.minecraft.resources.Identifier;
