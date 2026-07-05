@@ -1,4 +1,20 @@
 {
+  "music.alt_title": {
+    "sounds": [
+      {
+        "name": "terrariamusic:alt_title",
+        "stream": true
+      }
+    ]
+  },
+  "music.alternate_underground": {
+    "sounds": [
+      {
+        "name": "terrariamusic:alternate_underground",
+        "stream": true
+      }
+    ]
+  },
   "music.corruption": {
     "sounds": [
       {
@@ -123,6 +139,14 @@
     "sounds": [
       {
         "name": "terrariamusic:storm",
+        "stream": true
+      }
+    ]
+  },
+  "music.the_journey_begins": {
+    "sounds": [
+      {
+        "name": "terrariamusic:the_journey_begins",
         "stream": true
       }
     ]

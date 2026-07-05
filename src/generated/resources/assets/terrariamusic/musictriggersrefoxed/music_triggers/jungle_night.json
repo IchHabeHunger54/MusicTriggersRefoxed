@@ -1,5 +1,7 @@
 {
-  "location": "terrariamusic:music.jungle_night",
+  "locations": [
+    "terrariamusic:music.jungle_night"
+  ],
   "playing_conditions": [
     {
       "type": "musictriggersrefoxed:biome",

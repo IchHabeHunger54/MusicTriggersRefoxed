@@ -19,6 +19,7 @@ import net.neoforged.neoforge.common.data.SoundDefinitionsProvider;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.UnaryOperator;
@@ -74,6 +75,22 @@ public abstract class MusicTriggerResourcePackProvider implements DataProvider {
         soundDefinitionsProvider.add(prefixedLocation, soundDefinitionOperator.apply(SoundDefinition.definition()
             .with(soundOperator.apply(SoundDefinition.Sound.sound(location, SoundDefinition.SoundType.SOUND)))));
         musicTriggerOperator.apply(musicTriggerProvider.builder(name, prefixedLocation));
+    }
+
+    public void add(List<String> soundsAndDisplayNames, UnaryOperator<SoundDefinition> soundDefinitionOperator, UnaryOperator<SoundDefinition.Sound> soundOperator, UnaryOperator<MusicTriggerBuilder> musicTriggerOperator) {
+        if (soundsAndDisplayNames.size() % 2 != 0) throw new IllegalArgumentException("soundsAndDisplayNames must be of even size");
+        MusicTriggerBuilder builder = null;
+        for (int i = 0; i < soundsAndDisplayNames.size(); i += 2) {
+            Identifier location = Identifier.fromNamespaceAndPath(modId, soundsAndDisplayNames.get(i));
+            Identifier prefixedLocation = location.withPrefix("music.");
+            languageProvider.add(prefixedLocation.toShortLanguageKey(), soundsAndDisplayNames.get(i + 1));
+            soundDefinitionsProvider.add(prefixedLocation, soundDefinitionOperator.apply(SoundDefinition.definition()
+                .with(soundOperator.apply(SoundDefinition.Sound.sound(location, SoundDefinition.SoundType.SOUND)))));
+            builder = i == 0
+                ? musicTriggerProvider.builder(soundsAndDisplayNames.getFirst(), prefixedLocation)
+                : builder.location(prefixedLocation);
+        }
+        musicTriggerOperator.apply(builder);
     }
 
     private class SoundsJsonProvider extends SoundDefinitionsProvider {

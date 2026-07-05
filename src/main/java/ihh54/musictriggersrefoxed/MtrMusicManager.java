@@ -5,6 +5,7 @@ import net.minecraft.client.resources.sounds.Sound;
 import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.sounds.Music;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.RandomSource;
 import net.neoforged.neoforge.client.ClientHooks;
 import net.neoforged.neoforge.client.event.sound.PlaySoundEvent;
 import org.jspecify.annotations.Nullable;
@@ -14,6 +15,7 @@ import java.util.List;
 
 public final class MtrMusicManager {
     public static final MtrMusicManager INSTANCE = new MtrMusicManager();
+    private final RandomSource random = RandomSource.create();
     private final List<MusicSoundInstance> fadeOuts = new ArrayList<>();
     @Nullable
     private MusicTrigger currentTrigger;
@@ -65,7 +67,7 @@ public final class MtrMusicManager {
             return;
         }
         MusicTrigger trigger = MusicTriggerManager.INSTANCE.getSituationalMusic();
-        if (currentTrigger != null && trigger != null && currentTrigger.location().equals(trigger.location())) {
+        if (currentTrigger != null && trigger != null && currentTrigger.locations().equals(trigger.locations())) {
             if (MtrConfig.EXTRA_LOGGING.get()) {
                 MusicTriggersRefoxed.LOGGER.debug("Continuing music {}", currentSound.getIdentifier());
             }
@@ -83,7 +85,7 @@ public final class MtrMusicManager {
         }
         if (trigger != null) {
             currentTrigger = trigger;
-            currentSound = trigger.createSoundInstance();
+            currentSound = trigger.createSoundInstance(random);
             if (MtrConfig.EXTRA_LOGGING.get()) {
                 MusicTriggersRefoxed.LOGGER.debug("Starting music {}", currentSound.getIdentifier());
             }

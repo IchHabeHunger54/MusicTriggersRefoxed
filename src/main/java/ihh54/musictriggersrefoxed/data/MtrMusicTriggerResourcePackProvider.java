@@ -20,6 +20,7 @@ import net.neoforged.neoforge.common.data.SoundDefinition;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 
 import java.util.Arrays;
+import java.util.List;
 import java.util.Optional;
 import java.util.function.UnaryOperator;
 
@@ -30,20 +31,30 @@ public final class MtrMusicTriggerResourcePackProvider extends MusicTriggerResou
 
     @Override
     protected void generate(HolderLookup.Provider provider) {
-        add("title_screen", "Scott Lloyd Shelly - Title Screen", trigger -> trigger
-            .priority(100)
-            .condition(MainMenuTriggerCondition.INSTANCE));
+        add(List.of(
+            "title_screen",
+            "Scott Lloyd Shelly - Title Screen",
+            "the_journey_begins",
+            "Scott Lloyd Shelly - The Journey Begins",
+            "alt_title",
+            "Scott Lloyd Shelly - Alt Title"),
+            trigger -> trigger
+                .priority(100)
+                .condition(MainMenuTriggerCondition.INSTANCE));
         add("journeys_end_credits", "Scott Lloyd Shelly - Journey's End - Credits", trigger -> trigger
             .priority(100)
             .condition(WinScreenTriggerCondition.INSTANCE));
-        add("underground", "Scott Lloyd Shelly - Underground", trigger -> trigger
-            .priority(30)
-            .condition(new DimensionTriggerCondition(Level.OVERWORLD))
-            .condition(new HeightTriggerCondition(Optional.empty(), Optional.of(56.)))
-            .condition(new OrTriggerCondition(
-                new HeightTriggerCondition(Optional.empty(), Optional.of(24.)),
-                new NotTriggerCondition(UnderwaterTriggerCondition.INSTANCE),
-                new NotTriggerCondition(biomeTriggerCondition(Tags.Biomes.IS_OCEAN)))));
+        add(List.of(
+            "underground", "Scott Lloyd Shelly - Underground",
+            "alternate_underground", "Scott Lloyd Shelly - Alternate Underground"),
+            trigger -> trigger
+                .priority(30)
+                .condition(new DimensionTriggerCondition(Level.OVERWORLD))
+                .condition(new HeightTriggerCondition(Optional.empty(), Optional.of(56.)))
+                .condition(new OrTriggerCondition(
+                    new HeightTriggerCondition(Optional.empty(), Optional.of(24.)),
+                    new NotTriggerCondition(UnderwaterTriggerCondition.INSTANCE),
+                    new NotTriggerCondition(biomeTriggerCondition(Tags.Biomes.IS_OCEAN)))));
         add("jungle_night", "Scott Lloyd Shelly - Jungle Night", trigger -> trigger
             .priority(25)
             .condition(biomeTriggerCondition(Tags.Biomes.IS_JUNGLE))
@@ -98,8 +109,6 @@ public final class MtrMusicTriggerResourcePackProvider extends MusicTriggerResou
             .condition(new DimensionTriggerCondition(Level.NETHER)));
         //TODO Boss 2: Wither
         //TODO Boss 3: Ender Dragon
-        //TODO Alternate Day: Day and Overworld
-        //TODO Alternate Underground: y < 56
         //TODO Goblin Army: Raid
         //TODO Town Day: Day and Village
         //TODO Town Night: Night and Village
@@ -107,6 +116,10 @@ public final class MtrMusicTriggerResourcePackProvider extends MusicTriggerResou
 
     private void add(String name, String displayName, UnaryOperator<MusicTriggerBuilder> builder) {
         add(name, displayName, UnaryOperator.identity(), SoundDefinition.Sound::stream, builder);
+    }
+
+    private void add(List<String> soundsAndDisplayNames, UnaryOperator<MusicTriggerBuilder> builder) {
+        add(soundsAndDisplayNames, UnaryOperator.identity(), SoundDefinition.Sound::stream, builder);
     }
 
     @SafeVarargs

@@ -9,7 +9,7 @@ import java.util.List;
 
 public class MusicTriggerBuilder {
     final Identifier id;
-    private final Identifier location;
+    private final List<Identifier> locations = new ArrayList<>();
     private final List<TriggerCondition> playingConditions = new ArrayList<>();
     private Float volume;
     private Float pitch;
@@ -18,7 +18,12 @@ public class MusicTriggerBuilder {
 
     MusicTriggerBuilder(Identifier id, Identifier location) {
         this.id = id;
-        this.location = location;
+        locations.add(location);
+    }
+
+    public MusicTriggerBuilder location(Identifier location) {
+        locations.add(location);
+        return this;
     }
 
     public MusicTriggerBuilder priority(float priority) {
@@ -48,7 +53,7 @@ public class MusicTriggerBuilder {
 
 
     MusicTrigger build() {
-        return new MusicTrigger(location,
+        return new MusicTrigger(locations,
             volume == null ? 1 : volume,
             pitch == null ? 1 : pitch,
             fadeOut == null ? MusicTrigger.DEFAULT_FADE_OUT : fadeOut,

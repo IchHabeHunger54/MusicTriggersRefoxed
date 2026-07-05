@@ -1,5 +1,7 @@
 {
-  "location": "terrariamusic:music.underworld",
+  "locations": [
+    "terrariamusic:music.underworld"
+  ],
   "playing_conditions": [
     {
       "type": "musictriggersrefoxed:dimension",

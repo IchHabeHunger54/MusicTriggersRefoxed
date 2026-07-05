@@ -1,5 +1,7 @@
 {
-  "location": "terrariamusic:music.overworld_night",
+  "locations": [
+    "terrariamusic:music.overworld_night"
+  ],
   "playing_conditions": [
     {
       "type": "musictriggersrefoxed:dimension",

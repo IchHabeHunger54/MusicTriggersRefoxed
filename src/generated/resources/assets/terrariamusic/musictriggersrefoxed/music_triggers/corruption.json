@@ -1,5 +1,7 @@
 {
-  "location": "terrariamusic:music.corruption",
+  "locations": [
+    "terrariamusic:music.corruption"
+  ],
   "playing_conditions": [
     {
       "type": "musictriggersrefoxed:dimension",

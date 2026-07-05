@@ -1,5 +1,7 @@
 {
-  "location": "terrariamusic:music.high_wind",
+  "locations": [
+    "terrariamusic:music.high_wind"
+  ],
   "playing_conditions": [
     {
       "type": "musictriggersrefoxed:biome",

@@ -1,5 +1,7 @@
 {
-  "location": "terrariamusic:music.ocean",
+  "locations": [
+    "terrariamusic:music.ocean"
+  ],
   "playing_conditions": [
     {
       "type": "musictriggersrefoxed:biome",

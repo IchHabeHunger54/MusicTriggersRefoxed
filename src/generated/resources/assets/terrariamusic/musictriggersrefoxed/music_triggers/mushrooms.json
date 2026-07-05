@@ -1,5 +1,7 @@
 {
-  "location": "terrariamusic:music.mushrooms",
+  "locations": [
+    "terrariamusic:music.mushrooms"
+  ],
   "playing_conditions": [
     {
       "type": "musictriggersrefoxed:biome",

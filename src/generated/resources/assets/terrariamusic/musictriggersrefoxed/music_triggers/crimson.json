@@ -1,5 +1,7 @@
 {
-  "location": "terrariamusic:music.crimson",
+  "locations": [
+    "terrariamusic:music.crimson"
+  ],
   "playing_conditions": [
     {
       "type": "musictriggersrefoxed:biome",

@@ -1,5 +1,7 @@
 {
-  "location": "terrariamusic:music.morning_rain",
+  "locations": [
+    "terrariamusic:music.morning_rain"
+  ],
   "playing_conditions": [
     {
       "type": "musictriggersrefoxed:weather",

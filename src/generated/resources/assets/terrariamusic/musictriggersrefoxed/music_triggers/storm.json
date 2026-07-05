@@ -1,5 +1,7 @@
 {
-  "location": "terrariamusic:music.storm",
+  "locations": [
+    "terrariamusic:music.storm"
+  ],
   "playing_conditions": [
     {
       "type": "musictriggersrefoxed:weather",
