@@ -1,6 +1,7 @@
 package ihh54.responsivemusic.api;
 
 import net.minecraft.resources.Identifier;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -9,9 +10,13 @@ public class MusicTriggerBuilder {
     final Identifier id;
     private final List<Identifier> locations = new ArrayList<>();
     private final List<TriggerCondition> playingConditions = new ArrayList<>();
+    @Nullable
     private Float volume;
+    @Nullable
     private Float pitch;
+    @Nullable
     private Float fadeOut;
+    @Nullable
     private Float priority;
 
     MusicTriggerBuilder(Identifier id, Identifier location) {

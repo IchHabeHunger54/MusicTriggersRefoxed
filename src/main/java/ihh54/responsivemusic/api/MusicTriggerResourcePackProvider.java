@@ -78,6 +78,7 @@ public abstract class MusicTriggerResourcePackProvider implements DataProvider {
     }
 
     public void add(List<String> soundsAndDisplayNames, UnaryOperator<SoundDefinition> soundDefinitionOperator, UnaryOperator<SoundDefinition.Sound> soundOperator, UnaryOperator<MusicTriggerBuilder> musicTriggerOperator) {
+        if (soundsAndDisplayNames.isEmpty()) throw new IllegalArgumentException("soundsAndDisplayNames must not be empty");
         if (soundsAndDisplayNames.size() % 2 != 0) throw new IllegalArgumentException("soundsAndDisplayNames must be of even size");
         MusicTriggerBuilder builder = null;
         for (int i = 0; i < soundsAndDisplayNames.size(); i += 2) {

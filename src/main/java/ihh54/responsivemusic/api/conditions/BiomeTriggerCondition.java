@@ -16,6 +16,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 import net.neoforged.neoforge.common.extensions.IHolderExtension;
+import org.jspecify.annotations.Nullable;
 
 import java.util.HashSet;
 import java.util.List;
@@ -37,6 +38,7 @@ public final class BiomeTriggerCondition implements TriggerCondition {
     ).apply(inst, BiomeTriggerCondition::new));
     private final List<String> biomes;
     private final Set<ResourceKey<Biome>> cachedBiomes = new HashSet<>();
+    @Nullable
     private Integer registryHash = null;
 
     public BiomeTriggerCondition(List<String> biomes) {
@@ -72,7 +74,7 @@ public final class BiomeTriggerCondition implements TriggerCondition {
                 level.registryAccess()
                     .get(TagKey.create(Registries.BIOME, Identifier.parse(s.substring(1))))
                     .ifPresentOrElse(
-                        e -> e.stream().map(IHolderExtension::getKey).forEach(cachedBiomes::add),
+                        e -> e.stream().map(IHolderExtension::getKey).filter(Objects::nonNull).forEach(cachedBiomes::add),
                         () -> ResponsiveMusic.LOGGER.warn("Failed to parse biome tag from string {}", s));
             } else {
                 level.registryAccess()
@@ -86,7 +88,7 @@ public final class BiomeTriggerCondition implements TriggerCondition {
     }
 
     @Override
-    public boolean equals(Object o) {
+    public boolean equals(@Nullable Object o) {
         if (o == this) return true;
         if (o == null || o.getClass() != this.getClass()) return false;
         BiomeTriggerCondition that = (BiomeTriggerCondition) o;
