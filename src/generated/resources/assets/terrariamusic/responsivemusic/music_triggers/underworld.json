@@ -1,0 +1,11 @@
+{
+  "locations": [
+    "terrariamusic:music.underworld"
+  ],
+  "playing_conditions": [
+    {
+      "type": "responsivemusic:dimension",
+      "dimension": "minecraft:the_nether"
+    }
+  ]
+}

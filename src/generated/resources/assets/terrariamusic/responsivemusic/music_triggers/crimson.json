@@ -1,0 +1,14 @@
+{
+  "locations": [
+    "terrariamusic:music.crimson"
+  ],
+  "playing_conditions": [
+    {
+      "type": "responsivemusic:biome",
+      "biomes": [
+        "#c:is_nether_forest"
+      ]
+    }
+  ],
+  "priority": 20.0
+}

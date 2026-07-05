@@ -1,0 +1,41 @@
+{
+  "locations": [
+    "terrariamusic:music.underground",
+    "terrariamusic:music.alternate_underground"
+  ],
+  "playing_conditions": [
+    {
+      "type": "responsivemusic:dimension",
+      "dimension": "minecraft:overworld"
+    },
+    {
+      "type": "responsivemusic:height",
+      "max": 56.0
+    },
+    {
+      "type": "responsivemusic:or",
+      "conditions": [
+        {
+          "type": "responsivemusic:height",
+          "max": 24.0
+        },
+        {
+          "type": "responsivemusic:not",
+          "condition": {
+            "type": "responsivemusic:underwater"
+          }
+        },
+        {
+          "type": "responsivemusic:not",
+          "condition": {
+            "type": "responsivemusic:biome",
+            "biomes": [
+              "#c:is_ocean"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "priority": 30.0
+}

@@ -1,0 +1,14 @@
+{
+  "locations": [
+    "terrariamusic:music.jungle"
+  ],
+  "playing_conditions": [
+    {
+      "type": "responsivemusic:biome",
+      "biomes": [
+        "#c:is_jungle"
+      ]
+    }
+  ],
+  "priority": 20.0
+}

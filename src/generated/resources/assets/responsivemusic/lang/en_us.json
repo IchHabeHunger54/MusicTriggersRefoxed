@@ -1,0 +1,8 @@
+{
+  "config.responsivemusic.extra_logging": "Extra Logging",
+  "config.responsivemusic.extra_logging.tooltip": "Whether additional information will be logged. Set this to true if you are developing a music pack.",
+  "config.responsivemusic.ignore_empty_music": "Ignore Empty Music",
+  "config.responsivemusic.ignore_empty_music.tooltip": "Whether music will always be played, even if vanilla explicitly disables it (e.g. in Pale Forests).",
+  "config.responsivemusic.play_continuously": "Play Continuously",
+  "config.responsivemusic.play_continuously.tooltip": "Whether music will always be played, ignoring vanilla's timing. If false, will play music only when vanilla would also play music."
+}

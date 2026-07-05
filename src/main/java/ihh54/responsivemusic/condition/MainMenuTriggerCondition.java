@@ -1,0 +1,22 @@
+package ihh54.responsivemusic.condition;
+
+import com.mojang.serialization.MapCodec;
+import ihh54.responsivemusic.ResponsiveMusic;
+import net.minecraft.client.Minecraft;
+import net.minecraft.resources.Identifier;
+
+public record MainMenuTriggerCondition() implements TriggerCondition {
+    public static final MainMenuTriggerCondition INSTANCE = new MainMenuTriggerCondition();
+    public static final Identifier ID = ResponsiveMusic.id("main_menu");
+    public static final MapCodec<MainMenuTriggerCondition> CODEC = MapCodec.unit(INSTANCE);
+
+    @Override
+    public Identifier id() {
+        return ID;
+    }
+
+    @Override
+    public boolean test() {
+        return Minecraft.getInstance().player == null;
+    }
+}

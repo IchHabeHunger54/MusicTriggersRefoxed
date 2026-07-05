@@ -1,0 +1,17 @@
+{
+  "locations": [
+    "terrariamusic:music.morning_rain"
+  ],
+  "playing_conditions": [
+    {
+      "type": "responsivemusic:weather",
+      "weather": "rain"
+    },
+    {
+      "type": "responsivemusic:daytime",
+      "max": 24000,
+      "min": 22500
+    }
+  ],
+  "priority": 15.0
+}
