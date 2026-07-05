@@ -1,4 +1,4 @@
-package ihh54.responsivemusic;
+package ihh54.terrariamusic;
 
 import ihh54.responsivemusic.api.MusicTriggerBuilder;
 import ihh54.responsivemusic.api.MusicTriggerResourcePackProvider;
@@ -17,29 +17,34 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.data.SoundDefinition;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
+import org.jspecify.annotations.NullMarked;
 
 import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 import java.util.function.UnaryOperator;
 
-public final class RmMusicTriggerResourcePackProvider extends MusicTriggerResourcePackProvider {
-    public RmMusicTriggerResourcePackProvider(GatherDataEvent event) {
+@EventBusSubscriber(modid = "terrariamusic")
+@NullMarked
+public final class TerrariaMusicProvider extends MusicTriggerResourcePackProvider {
+    TerrariaMusicProvider(GatherDataEvent event) {
         super(event, "terrariamusic", "Adds responsive music from the game Terraria by Re-Logic.");
     }
 
     @Override
     protected void generate(HolderLookup.Provider provider) {
         add(List.of(
-            "title_screen",
-            "Scott Lloyd Shelly - Title Screen",
-            "the_journey_begins",
-            "Scott Lloyd Shelly - The Journey Begins",
-            "alt_title",
-            "Scott Lloyd Shelly - Alt Title"),
+                "title_screen",
+                "Scott Lloyd Shelly - Title Screen",
+                "the_journey_begins",
+                "Scott Lloyd Shelly - The Journey Begins",
+                "alt_title",
+                "Scott Lloyd Shelly - Alt Title"),
             trigger -> trigger
                 .priority(100)
                 .condition(MainMenuTriggerCondition.INSTANCE));
@@ -47,8 +52,8 @@ public final class RmMusicTriggerResourcePackProvider extends MusicTriggerResour
             .priority(100)
             .condition(WinScreenTriggerCondition.INSTANCE));
         add(List.of(
-            "underground", "Scott Lloyd Shelly - Underground",
-            "alternate_underground", "Scott Lloyd Shelly - Alternate Underground"),
+                "underground", "Scott Lloyd Shelly - Underground",
+                "alternate_underground", "Scott Lloyd Shelly - Alternate Underground"),
             trigger -> trigger
                 .priority(30)
                 .condition(new DimensionTriggerCondition(Level.OVERWORLD))
@@ -131,5 +136,10 @@ public final class RmMusicTriggerResourcePackProvider extends MusicTriggerResour
             .map(Identifier::toString)
             .map(e -> "#" + e)
             .toList());
+    }
+
+    @SubscribeEvent
+    private static void gatherData(GatherDataEvent.Client event) {
+        new TerrariaMusicProvider(event);
     }
 }

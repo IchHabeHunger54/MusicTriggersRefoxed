@@ -22,12 +22,40 @@ base {
     archivesName = mod_id
 }
 
-java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+var addon = sourceSets.register("addon") {
+    java {
+        compileClasspath += sourceSets.main.compileClasspath
+        runtimeClasspath += sourceSets.main.runtimeClasspath
+    }
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(25)
+    registerFeature("addon") {
+        usingSourceSet(addon.get())
+    }
+}
 
 neoForge {
     version = project.neo_version
 
+    mods {
+        "${mod_id}" {
+            sourceSet(sourceSets.main)
+        }
+        "${mod_id}_addon" {
+            sourceSet(sourceSets.addon)
+        }
+    }
+
     runs {
+        terrariaClient {
+            client()
+            systemProperty 'neoforge.enabledGameTestNamespaces', "${project.mod_id}_addon"
+            sourceSet = sourceSets.addon
+            loadedMods = [mods."${mod_id}", mods."${mod_id}_addon"]
+        }
+
         client {
             client()
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
@@ -46,6 +74,8 @@ neoForge {
 
         data {
             clientData()
+            sourceSet = sourceSets.addon
+            loadedMods = [mods."${mod_id}", mods."${mod_id}_addon"]
             programArguments.addAll '--mod', project.mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath()
         }
 
@@ -53,34 +83,47 @@ neoForge {
             logLevel = org.slf4j.event.Level.DEBUG
         }
     }
+}
 
-    mods {
-        "${mod_id}" {
-            sourceSet(sourceSets.main)
-        }
-    }
+dependencies {
+    addonImplementation(sourceSets.main.output)
 }
 
 configurations {
     runtimeClasspath.extendsFrom localRuntime
 }
 
+var replaceProperties = [
+        minecraft_version: minecraft_version,
+        neo_version      : neo_version,
+        mod_id           : mod_id,
+        mod_name         : mod_name,
+        mod_license      : mod_license,
+        mod_version      : mod_version,
+        addon_id         : addon_id,
+        addon_name       : addon_name,
+        addon_license    : addon_license,
+        addon_version    : addon_version,
+]
+
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
-    var replaceProperties = [
-            minecraft_version: minecraft_version,
-            neo_version      : neo_version,
-            mod_id           : mod_id,
-            mod_name         : mod_name,
-            mod_license      : mod_license,
-            mod_version      : mod_version,
-    ]
     inputs.properties replaceProperties
     expand replaceProperties
     from "src/main/templates"
     into "build/generated/sources/modMetadata"
 }
 
+var generateAddonMetadata = tasks.register("generateAddonMetadata", ProcessResources) {
+    inputs.properties replaceProperties
+    expand replaceProperties
+    from "src/addon/templates"
+    into "build/generated/sources/addonMetadata"
+}
+
+tasks.processResources.dependsOn generateModMetadata
+tasks.processAddonResources.dependsOn generateAddonMetadata
 sourceSets.main.resources.srcDir generateModMetadata
+sourceSets.addon.resources.srcDir generateAddonMetadata
 neoForge.ideSyncTask generateModMetadata
 
 publishing {

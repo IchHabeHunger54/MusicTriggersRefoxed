@@ -6,7 +6,7 @@ version="${mod_version}"
 displayName="${mod_name}"
 authors="IchHabeHunger54"
 description='''
-Example mod description.
+A library for music that plays only under certain conditions, controllable by resource packs.
 '''
 
 [[mixins]]

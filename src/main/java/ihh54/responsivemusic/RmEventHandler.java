@@ -35,7 +35,6 @@ public final class RmEventHandler {
 
     private static void gatherDataClient(GatherDataEvent.Client event) {
         event.addProvider(new RmLanguageProvider(event.getGenerator().getPackOutput()));
-        new RmMusicTriggerResourcePackProvider(event);
     }
 
     private static void initializeClientRegistries(InitializeClientRegistriesEvent event) {
