@@ -1,0 +1,12 @@
+{
+  "locations": [
+    "terrariamusic:music.storm"
+  ],
+  "playing_conditions": [
+    {
+      "type": "responsivemusic:weather",
+      "weather": "thunder"
+    }
+  ],
+  "priority": 10.0
+}

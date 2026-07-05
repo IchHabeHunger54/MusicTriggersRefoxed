@@ -1,0 +1,178 @@
+{
+  "music.alt_title": {
+    "sounds": [
+      {
+        "name": "terrariamusic:alt_title",
+        "stream": true
+      }
+    ]
+  },
+  "music.alternate_underground": {
+    "sounds": [
+      {
+        "name": "terrariamusic:alternate_underground",
+        "stream": true
+      }
+    ]
+  },
+  "music.corruption": {
+    "sounds": [
+      {
+        "name": "terrariamusic:corruption",
+        "stream": true
+      }
+    ]
+  },
+  "music.crimson": {
+    "sounds": [
+      {
+        "name": "terrariamusic:crimson",
+        "stream": true
+      }
+    ]
+  },
+  "music.desert": {
+    "sounds": [
+      {
+        "name": "terrariamusic:desert",
+        "stream": true
+      }
+    ]
+  },
+  "music.high_wind": {
+    "sounds": [
+      {
+        "name": "terrariamusic:high_wind",
+        "stream": true
+      }
+    ]
+  },
+  "music.ice": {
+    "sounds": [
+      {
+        "name": "terrariamusic:ice",
+        "stream": true
+      }
+    ]
+  },
+  "music.journeys_end_credits": {
+    "sounds": [
+      {
+        "name": "terrariamusic:journeys_end_credits",
+        "stream": true
+      }
+    ]
+  },
+  "music.jungle": {
+    "sounds": [
+      {
+        "name": "terrariamusic:jungle",
+        "stream": true
+      }
+    ]
+  },
+  "music.jungle_night": {
+    "sounds": [
+      {
+        "name": "terrariamusic:jungle_night",
+        "stream": true
+      }
+    ]
+  },
+  "music.morning_rain": {
+    "sounds": [
+      {
+        "name": "terrariamusic:morning_rain",
+        "stream": true
+      }
+    ]
+  },
+  "music.mushrooms": {
+    "sounds": [
+      {
+        "name": "terrariamusic:mushrooms",
+        "stream": true
+      }
+    ]
+  },
+  "music.ocean": {
+    "sounds": [
+      {
+        "name": "terrariamusic:ocean",
+        "stream": true
+      }
+    ]
+  },
+  "music.ocean_night": {
+    "sounds": [
+      {
+        "name": "terrariamusic:ocean_night",
+        "stream": true
+      }
+    ]
+  },
+  "music.overworld_day": {
+    "sounds": [
+      {
+        "name": "terrariamusic:overworld_day",
+        "stream": true
+      }
+    ]
+  },
+  "music.overworld_night": {
+    "sounds": [
+      {
+        "name": "terrariamusic:overworld_night",
+        "stream": true
+      }
+    ]
+  },
+  "music.rain": {
+    "sounds": [
+      {
+        "name": "terrariamusic:rain",
+        "stream": true
+      }
+    ]
+  },
+  "music.storm": {
+    "sounds": [
+      {
+        "name": "terrariamusic:storm",
+        "stream": true
+      }
+    ]
+  },
+  "music.the_journey_begins": {
+    "sounds": [
+      {
+        "name": "terrariamusic:the_journey_begins",
+        "stream": true
+      }
+    ]
+  },
+  "music.title_screen": {
+    "sounds": [
+      {
+        "name": "terrariamusic:title_screen",
+        "stream": true
+      }
+    ]
+  },
+  "music.underground": {
+    "sounds": [
+      {
+        "name": "terrariamusic:underground",
+        "stream": true
+      }
+    ]
+  },
+  "music.underworld": {
+    "sounds": [
+      {
+        "name": "terrariamusic:underworld",
+        "stream": true
+      }
+    ]
+  }
+}

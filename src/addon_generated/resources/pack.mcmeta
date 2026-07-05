@@ -1,0 +1,15 @@
+{
+  "pack": {
+    "description": "Adds responsive music from the game Terraria by Re-Logic.",
+    "max_format": 2147483647,
+    "min_format": 0,
+    "pack_format": 0,
+    "supported_formats": [
+      0,
+      2147483647
+    ]
+  },
+  "responsivemusic:metadata": {
+    "play_continuously": true
+  }
+}

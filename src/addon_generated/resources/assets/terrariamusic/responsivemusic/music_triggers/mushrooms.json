@@ -1,0 +1,14 @@
+{
+  "locations": [
+    "terrariamusic:music.mushrooms"
+  ],
+  "playing_conditions": [
+    {
+      "type": "responsivemusic:biome",
+      "biomes": [
+        "#c:is_mushroom"
+      ]
+    }
+  ],
+  "priority": 20.0
+}

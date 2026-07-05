@@ -1,0 +1,12 @@
+{
+  "locations": [
+    "terrariamusic:music.rain"
+  ],
+  "playing_conditions": [
+    {
+      "type": "responsivemusic:weather",
+      "weather": "rain"
+    }
+  ],
+  "priority": 10.0
+}

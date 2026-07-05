@@ -49,16 +49,16 @@ neoForge {
     }
 
     runs {
+        client {
+            client()
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
+
         terrariaClient {
             client()
             systemProperty 'neoforge.enabledGameTestNamespaces', "${project.mod_id}_addon"
             sourceSet = sourceSets.addon
             loadedMods = [mods."${mod_id}", mods."${mod_id}_addon"]
-        }
-
-        client {
-            client()
-            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
         }
 
         server {
@@ -74,9 +74,18 @@ neoForge {
 
         data {
             clientData()
+            programArguments.addAll '--all', '--mod', project.mod_id,
+                    '--output', file('src/generated/resources/').getAbsolutePath(),
+                    '--existing', file('src/main/resources/').getAbsolutePath()
+        }
+
+        terrariaData {
+            clientData()
             sourceSet = sourceSets.addon
             loadedMods = [mods."${mod_id}", mods."${mod_id}_addon"]
-            programArguments.addAll '--mod', project.mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath()
+            programArguments.addAll '--all', '--mod', project.addon_id,
+                    '--output', file('src/addon_generated/resources/').getAbsolutePath(),
+                    '--existing', file('src/main/resources/').getAbsolutePath()
         }
 
         configureEach {

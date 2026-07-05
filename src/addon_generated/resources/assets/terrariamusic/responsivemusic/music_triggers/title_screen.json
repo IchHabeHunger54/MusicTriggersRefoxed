@@ -1,0 +1,13 @@
+{
+  "locations": [
+    "terrariamusic:music.title_screen",
+    "terrariamusic:music.the_journey_begins",
+    "terrariamusic:music.alt_title"
+  ],
+  "playing_conditions": [
+    {
+      "type": "responsivemusic:main_menu"
+    }
+  ],
+  "priority": 100.0
+}

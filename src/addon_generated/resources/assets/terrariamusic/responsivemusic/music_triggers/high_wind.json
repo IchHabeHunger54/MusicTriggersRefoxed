@@ -1,0 +1,26 @@
+{
+  "locations": [
+    "terrariamusic:music.high_wind"
+  ],
+  "playing_conditions": [
+    {
+      "type": "responsivemusic:biome",
+      "biomes": [
+        "#c:is_mountain"
+      ]
+    },
+    {
+      "type": "responsivemusic:not",
+      "condition": {
+        "type": "responsivemusic:daytime",
+        "max": 22500,
+        "min": 13500
+      }
+    },
+    {
+      "type": "responsivemusic:weather",
+      "weather": "clear"
+    }
+  ],
+  "priority": 10.0
+}

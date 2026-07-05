@@ -1,0 +1,14 @@
+{
+  "locations": [
+    "terrariamusic:music.ocean"
+  ],
+  "playing_conditions": [
+    {
+      "type": "responsivemusic:biome",
+      "biomes": [
+        "#c:is_ocean"
+      ]
+    }
+  ],
+  "priority": 20.0
+}
