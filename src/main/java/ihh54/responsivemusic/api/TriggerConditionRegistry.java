@@ -9,8 +9,10 @@ import java.util.HashMap;
 import java.util.Map;
 
 /// Holds all [TriggerCondition]s.
-public class TriggerConditionRegistry {
+public final class TriggerConditionRegistry {
     private static final Map<Identifier, TriggerCondition.Type> TRIGGER_CONDITIONS = new HashMap<>();
+
+    private TriggerConditionRegistry() {}
 
     /// Register a new [TriggerCondition]. Call this from [InitializeClientRegistriesEvent].
     ///
