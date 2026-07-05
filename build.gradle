@@ -63,9 +63,6 @@ neoForge {
             systemProperty 'neoforge.enabledGameTestNamespaces', "${project.mod_id}_addon"
             sourceSet = sourceSets.addon
             loadedMods = [mods."${mod_id}", mods."${mod_id}_addon"]
-            processResources {
-
-            }
         }
 
         server {

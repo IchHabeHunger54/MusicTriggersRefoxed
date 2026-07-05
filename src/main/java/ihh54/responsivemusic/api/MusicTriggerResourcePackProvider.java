@@ -2,7 +2,6 @@ package ihh54.responsivemusic.api;
 
 import com.google.gson.JsonObject;
 import ihh54.responsivemusic.mixin.SoundDefinitionAccessor;
-import net.minecraft.SharedConstants;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
@@ -10,7 +9,7 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.data.metadata.PackMetadataGenerator;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import net.minecraft.server.packs.PackType;
+import net.minecraft.server.packs.metadata.pack.PackFormat;
 import net.minecraft.server.packs.metadata.pack.PackMetadataSection;
 import net.minecraft.util.InclusiveRange;
 import net.neoforged.neoforge.common.data.LanguageProvider;
@@ -30,19 +29,22 @@ public abstract class MusicTriggerResourcePackProvider implements DataProvider {
     private final CompletableFuture<HolderLookup.Provider> lookupProvider;
     private final String modId;
     private final String description;
+    private final boolean playContinuously;
     private final PackMetadataGenerator packMetadataProvider;
     private final LanguageProvider languageProvider;
     private final MusicTriggerProvider musicTriggerProvider;
     private final SoundsJsonProvider soundDefinitionsProvider;
 
-    /// @param event       The [GatherDataEvent] used to generate data.
-    /// @param modId       The id of the mod/resource pack.
-    /// @param description The description of the resource pack.
-    public MusicTriggerResourcePackProvider(GatherDataEvent event, String modId, String description) {
+    /// @param event            The [GatherDataEvent] used to generate data.
+    /// @param modId            The id of the mod/resource pack.
+    /// @param description      The description of the resource pack.
+    /// @param playContinuously Whether music will be played continuously when the mod/resource pack is loaded.
+    public MusicTriggerResourcePackProvider(GatherDataEvent event, String modId, String description, boolean playContinuously) {
         this.output = event.getGenerator().getPackOutput();
         this.lookupProvider = event.getLookupProvider();
         this.modId = modId;
         this.description = description;
+        this.playContinuously = playContinuously;
         packMetadataProvider = new PackMetadataGenerator(output);
         languageProvider = new LanguageProvider(output, modId, "en_us") {
             @Override
@@ -59,7 +61,8 @@ public abstract class MusicTriggerResourcePackProvider implements DataProvider {
     @Override
     public CompletableFuture<?> run(CachedOutput cache) {
         return lookupProvider.thenCompose(provider -> {
-            packMetadataProvider.add(PackMetadataSection.CLIENT_TYPE, new PackMetadataSection(Component.literal(description), new InclusiveRange<>(SharedConstants.getCurrentVersion().packVersion(PackType.CLIENT_RESOURCES))));
+            packMetadataProvider.add(PackMetadataSection.CLIENT_TYPE, new PackMetadataSection(Component.literal(description), new InclusiveRange<>(PackFormat.of(15, 0), PackFormat.of(Integer.MAX_VALUE, Integer.MAX_VALUE))));
+            packMetadataProvider.add(RmMetadataSection.TYPE, new RmMetadataSection(playContinuously));
             generate(provider);
             return CompletableFuture.allOf(packMetadataProvider.run(cache), languageProvider.run(cache), musicTriggerProvider.run(cache), soundDefinitionsProvider.run(cache));
         });

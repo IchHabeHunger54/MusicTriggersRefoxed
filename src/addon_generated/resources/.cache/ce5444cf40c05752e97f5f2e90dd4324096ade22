@@ -1,4 +1,4 @@
-// 26.1.2	2026-07-05T20:46:54.0533047	Music Trigger Resource Packs for mod: terrariamusic
+// 26.1.2	2026-07-05T21:25:35.0240062	Music Trigger Resource Packs for mod: terrariamusic
 64f47ef60b5db043bc15a984d7b30550de581f54 assets/terrariamusic/lang/en_us.json
 e1472caac54983a8dc99faf9f5cef5b4e1b825ab assets/terrariamusic/responsivemusic/music_triggers/corruption.json
 1b78a91fabe1b80d5e6b9875741f4e88b5952deb assets/terrariamusic/responsivemusic/music_triggers/crimson.json
@@ -20,4 +20,4 @@ fc10ee8423a17e076a5ab22d70e355e0518d666a assets/terrariamusic/responsivemusic/mu
 6d3b3c88f6fcecb1b45f13292c64e891f9757471 assets/terrariamusic/responsivemusic/music_triggers/underground.json
 98df22e194f81b2c0792c6c3ad88c00015f6ec61 assets/terrariamusic/responsivemusic/music_triggers/underworld.json
 86ebe7c92d0678c64df53e3ac774cf68ad06a69e assets/terrariamusic/sounds.json
-c0a9ae95007fdbc7e1b6472cfd9f80d311237442 pack.mcmeta
+43a3753851736b9d5ea9ca060912c3978187fe8f pack.mcmeta

@@ -33,7 +33,7 @@ import java.util.function.UnaryOperator;
 @NullMarked
 public final class TerrariaMusicProvider extends MusicTriggerResourcePackProvider {
     TerrariaMusicProvider(GatherDataEvent event) {
-        super(event, "terrariamusic", "Adds responsive music from the game Terraria by Re-Logic.");
+        super(event, "terrariamusic", "Adds responsive music from the game Terraria by Re-Logic.", true);
     }
 
     @Override

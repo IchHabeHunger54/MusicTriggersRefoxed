@@ -3,9 +3,11 @@ package ihh54.responsivemusic;
 import ihh54.responsivemusic.api.MusicSoundInstance;
 import ihh54.responsivemusic.api.MusicTrigger;
 import ihh54.responsivemusic.api.ResponsiveMusic;
+import ihh54.responsivemusic.api.RmMetadataSection;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.sounds.Sound;
 import net.minecraft.client.resources.sounds.SoundInstance;
+import net.minecraft.server.packs.PackResources;
 import net.minecraft.sounds.Music;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
@@ -13,6 +15,7 @@ import net.neoforged.neoforge.client.ClientHooks;
 import net.neoforged.neoforge.client.event.sound.PlaySoundEvent;
 import org.jspecify.annotations.Nullable;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -29,7 +32,7 @@ public final class RmMusicManager {
 
     public void tick() {
         Minecraft mc = Minecraft.getInstance();
-        if (RmConfig.PLAY_CONTINUOUSLY.get()) {
+        if (RmConfig.PLAY_CONTINUOUSLY.get() || mc.getResourceManager().listPacks().anyMatch(RmMusicManager::readMetadata)) {
             mc.getMusicManager().nextSongDelay = 0;
         }
         if (fadeOuts.isEmpty()) return;
@@ -63,7 +66,9 @@ public final class RmMusicManager {
             if (RmConfig.EXTRA_LOGGING.get()) {
                 ResponsiveMusic.LOGGER.debug("Canceling playing of music because music selected by Minecraft was empty");
             }
-            fadeOuts.add(currentSound);
+            if (currentSound != null) {
+                fadeOuts.add(currentSound);
+            }
             currentTrigger = null;
             currentSound = null;
             event.setSound(null);
@@ -96,6 +101,15 @@ public final class RmMusicManager {
         } else {
             currentTrigger = null;
             currentSound = null;
+        }
+    }
+
+    private static boolean readMetadata(PackResources resources) {
+        try {
+            RmMetadataSection metadataSection = resources.getMetadataSection(RmMetadataSection.TYPE);
+            return metadataSection != null && metadataSection.playContinuously();
+        } catch (IOException e) {
+            return false;
         }
     }
 }

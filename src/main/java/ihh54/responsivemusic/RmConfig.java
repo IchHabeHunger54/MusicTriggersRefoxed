@@ -18,7 +18,7 @@ public final class RmConfig {
         PLAY_CONTINUOUSLY = builder
             .comment("Whether music will always be played, ignoring vanilla's timing. If false, will play music only when vanilla would also play music.")
             .translation("config." + ResponsiveMusic.MOD_ID + ".play_continuously")
-            .define("play_continuously", true);
+            .define("play_continuously", false);
         IGNORE_EMPTY_MUSIC = builder
             .comment("Whether music will always be played, even if vanilla explicitly disables it (e.g. in Pale Forests).")
             .translation("config." + ResponsiveMusic.MOD_ID + ".ignore_empty_music")
