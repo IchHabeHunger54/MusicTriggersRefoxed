@@ -11,6 +11,11 @@ import net.minecraft.world.level.Level;
 
 import java.util.Optional;
 
+/// Trigger condition that checks whether the level is within a certain daytime.
+///
+/// @param min The minimum daytime this condition matches.
+/// @param max The maximum daytime this condition matches.
+/// @implNote If both [min] and [max] are [Optional#empty()], the condition always matches.
 public record DaytimeTriggerCondition(Optional<Integer> min, Optional<Integer> max) implements TriggerCondition {
     public static final Identifier ID = ResponsiveMusic.id("daytime");
     public static final MapCodec<DaytimeTriggerCondition> CODEC = RecordCodecBuilder.mapCodec(inst -> inst.group(

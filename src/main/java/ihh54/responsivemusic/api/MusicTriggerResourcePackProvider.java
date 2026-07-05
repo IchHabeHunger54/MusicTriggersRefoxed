@@ -24,6 +24,7 @@ import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.UnaryOperator;
 
+/// Helper class for generating full resource packs for the mod.
 public abstract class MusicTriggerResourcePackProvider implements DataProvider {
     private final PackOutput output;
     private final CompletableFuture<HolderLookup.Provider> lookupProvider;
@@ -34,6 +35,9 @@ public abstract class MusicTriggerResourcePackProvider implements DataProvider {
     private final MusicTriggerProvider musicTriggerProvider;
     private final SoundsJsonProvider soundDefinitionsProvider;
 
+    /// @param event       The [GatherDataEvent] used to generate data.
+    /// @param modId       The id of the mod/resource pack.
+    /// @param description The description of the resource pack.
     public MusicTriggerResourcePackProvider(GatherDataEvent event, String modId, String description) {
         this.output = event.getGenerator().getPackOutput();
         this.lookupProvider = event.getLookupProvider();
@@ -66,8 +70,18 @@ public abstract class MusicTriggerResourcePackProvider implements DataProvider {
         return "Music Trigger Resource Packs for mod: " + modId;
     }
 
+    /// Override this method to generate your entries.
+    ///
+    /// @param provider The [HolderLookup.Provider] to use.
     protected abstract void generate(HolderLookup.Provider provider);
 
+    /// Adds a music trigger, its associated sound and a translation. Assumes the sound to be at `assets/<mod_id>/sounds/<name>`.
+    ///
+    /// @param name                    The name of the sound, relative to `assets/<mod_id>/sounds`. Also used as the filename of the trigger.
+    /// @param displayName             The display name of the sound, shown in the in-game music toast if it is enabled.
+    /// @param soundDefinitionOperator A [UnaryOperator] to perform additional operations on the [SoundDefinition].
+    /// @param soundOperator           A [UnaryOperator] to perform additional operations on the [SoundDefinition.Sound].
+    /// @param musicTriggerOperator    A [UnaryOperator] to perform additional operations on the [MusicTriggerBuilder].
     public void add(String name, String displayName, UnaryOperator<SoundDefinition> soundDefinitionOperator, UnaryOperator<SoundDefinition.Sound> soundOperator, UnaryOperator<MusicTriggerBuilder> musicTriggerOperator) {
         Identifier location = Identifier.fromNamespaceAndPath(modId, name);
         Identifier prefixedLocation = location.withPrefix("music.");
@@ -77,6 +91,12 @@ public abstract class MusicTriggerResourcePackProvider implements DataProvider {
         musicTriggerOperator.apply(musicTriggerProvider.builder(name, prefixedLocation));
     }
 
+    /// Adds a music trigger, its associated sounds and translations. Assumes the sounds to be at `assets/<mod_id>/sounds/<name>`.
+    ///
+    /// @param soundsAndDisplayNames   A list of strings, representing pairs of sounds and their display names. Must be non-empty and of even length. The first entry will be used as the filename of the trigger.
+    /// @param soundDefinitionOperator A [UnaryOperator] to perform additional operations on the [SoundDefinition].
+    /// @param soundOperator           A [UnaryOperator] to perform additional operations on the [SoundDefinition.Sound].
+    /// @param musicTriggerOperator    A [UnaryOperator] to perform additional operations on the [MusicTriggerBuilder].
     public void add(List<String> soundsAndDisplayNames, UnaryOperator<SoundDefinition> soundDefinitionOperator, UnaryOperator<SoundDefinition.Sound> soundOperator, UnaryOperator<MusicTriggerBuilder> musicTriggerOperator) {
         if (soundsAndDisplayNames.isEmpty()) throw new IllegalArgumentException("soundsAndDisplayNames must not be empty");
         if (soundsAndDisplayNames.size() % 2 != 0) throw new IllegalArgumentException("soundsAndDisplayNames must be of even size");
@@ -94,6 +114,7 @@ public abstract class MusicTriggerResourcePackProvider implements DataProvider {
         musicTriggerOperator.apply(builder);
     }
 
+    /// [SoundDefinitionsProvider] extension needed to avoid self-clearing of the provider.
     private class SoundsJsonProvider extends SoundDefinitionsProvider {
         private final Map<String, SoundDefinition> sounds = new LinkedHashMap<>();
 

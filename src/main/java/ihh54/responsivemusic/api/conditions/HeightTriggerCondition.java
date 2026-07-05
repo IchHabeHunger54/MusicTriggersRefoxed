@@ -11,6 +11,11 @@ import net.minecraft.world.entity.player.Player;
 
 import java.util.Optional;
 
+/// Trigger condition that checks whether the player is within a certain height.
+///
+/// @param min The minimum height this condition matches.
+/// @param max The maximum height this condition matches.
+/// @implNote If both [min] and [max] are [Optional#empty()], the condition always matches.
 public record HeightTriggerCondition(Optional<Double> min, Optional<Double> max) implements TriggerCondition {
     public static final Identifier ID = ResponsiveMusic.id("height");
     public static final MapCodec<HeightTriggerCondition> CODEC = RecordCodecBuilder.mapCodec(inst -> inst.group(

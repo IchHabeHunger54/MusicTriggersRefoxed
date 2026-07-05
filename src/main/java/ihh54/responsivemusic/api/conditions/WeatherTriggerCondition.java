@@ -13,6 +13,9 @@ import net.minecraft.world.level.Level;
 
 import java.util.Locale;
 
+/// Trigger condition that checks the current weather.
+///
+/// @param weather The weather to check for.
 public record WeatherTriggerCondition(Weather weather) implements TriggerCondition {
     public static final Identifier ID = ResponsiveMusic.id("weather");
     public static final MapCodec<WeatherTriggerCondition> CODEC = RecordCodecBuilder.mapCodec(inst -> inst.group(
@@ -38,6 +41,7 @@ public record WeatherTriggerCondition(Weather weather) implements TriggerConditi
         };
     }
 
+    /// Represents the different weather states.
     public enum Weather implements StringRepresentable {
         CLEAR,
         RAIN,

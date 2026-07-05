@@ -9,6 +9,9 @@ import net.minecraft.resources.Identifier;
 import java.util.Arrays;
 import java.util.List;
 
+/// Trigger condition that ANDs other [TriggerCondition]s together.
+///
+/// @param conditions The [TriggerCondition]s to AND together.
 public record AndTriggerCondition(List<TriggerCondition> conditions) implements TriggerCondition {
     public static final Identifier ID = ResponsiveMusic.id("and");
     public static final MapCodec<AndTriggerCondition> CODEC = RecordCodecBuilder.mapCodec(inst -> inst.group(

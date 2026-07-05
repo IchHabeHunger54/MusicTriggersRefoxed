@@ -10,6 +10,9 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.Level;
 
+/// Trigger condition that checks the current dimension.
+///
+/// @param dimension The dimension to check for.
 public record DimensionTriggerCondition(ResourceKey<Level> dimension) implements TriggerCondition {
     public static final Identifier ID = ResponsiveMusic.id("dimension");
     public static final MapCodec<DimensionTriggerCondition> CODEC = RecordCodecBuilder.mapCodec(inst -> inst.group(

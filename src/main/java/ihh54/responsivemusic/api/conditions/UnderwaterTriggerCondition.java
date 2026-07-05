@@ -7,6 +7,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Player;
 
+/// Trigger condition that checks whether the player is underwater. Do not instantiate, use [UnderwaterTriggerCondition#INSTANCE] instead.
 public record UnderwaterTriggerCondition() implements TriggerCondition {
     public static final UnderwaterTriggerCondition INSTANCE = new UnderwaterTriggerCondition();
     public static final Identifier ID = ResponsiveMusic.id("underwater");

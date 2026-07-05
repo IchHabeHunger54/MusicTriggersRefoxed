@@ -7,6 +7,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.WinScreen;
 import net.minecraft.resources.Identifier;
 
+/// Trigger condition that checks whether the player is in the win/end poem screen. Do not instantiate, use [WinScreenTriggerCondition#INSTANCE] instead.
 public record WinScreenTriggerCondition() implements TriggerCondition {
     public static final WinScreenTriggerCondition INSTANCE = new WinScreenTriggerCondition();
     public static final Identifier ID = ResponsiveMusic.id("win_screen");

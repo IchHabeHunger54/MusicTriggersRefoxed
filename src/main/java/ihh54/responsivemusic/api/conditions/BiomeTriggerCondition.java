@@ -23,6 +23,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Set;
 
+/// Trigger condition that checks the current biome.
 public final class BiomeTriggerCondition implements TriggerCondition {
     private static final Codec<String> ID_OR_TAG_CODEC = Codec.STRING.validate(s -> {
         try {
@@ -41,6 +42,9 @@ public final class BiomeTriggerCondition implements TriggerCondition {
     @Nullable
     private Integer registryHash = null;
 
+    /// @param biomes A list of strings, representing either biome tags (if prefixed with `#`) or biome names (if not prefixed with `#`).
+    /// This is evaluated and cached at first execution time, due to biomes loading after trigger conditions.
+    /// If a value does not evaluate to a value for whatever reason, a warning is logged and it is ignored.
     public BiomeTriggerCondition(List<String> biomes) {
         this.biomes = biomes;
     }

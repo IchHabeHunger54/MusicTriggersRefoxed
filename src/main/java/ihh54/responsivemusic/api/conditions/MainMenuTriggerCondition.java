@@ -6,6 +6,7 @@ import ihh54.responsivemusic.api.TriggerCondition;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.Identifier;
 
+/// Trigger condition that checks whether the player is in the main menu. Do not instantiate, use [MainMenuTriggerCondition#INSTANCE] instead.
 public record MainMenuTriggerCondition() implements TriggerCondition {
     public static final MainMenuTriggerCondition INSTANCE = new MainMenuTriggerCondition();
     public static final Identifier ID = ResponsiveMusic.id("main_menu");
