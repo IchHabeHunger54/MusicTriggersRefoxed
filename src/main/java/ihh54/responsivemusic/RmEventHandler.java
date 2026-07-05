@@ -1,6 +1,5 @@
 package ihh54.responsivemusic;
 
-import ihh54.responsivemusic.api.MusicTriggerManager;
 import ihh54.responsivemusic.api.TriggerConditionRegistry;
 import ihh54.responsivemusic.api.conditions.AndTriggerCondition;
 import ihh54.responsivemusic.api.conditions.BiomeTriggerCondition;

@@ -2,7 +2,6 @@ package ihh54.responsivemusic;
 
 import ihh54.responsivemusic.api.MusicSoundInstance;
 import ihh54.responsivemusic.api.MusicTrigger;
-import ihh54.responsivemusic.api.MusicTriggerManager;
 import ihh54.responsivemusic.api.ResponsiveMusic;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.sounds.Sound;

@@ -1,5 +1,7 @@
-package ihh54.responsivemusic.api;
+package ihh54.responsivemusic;
 
+import ihh54.responsivemusic.api.MusicTrigger;
+import ihh54.responsivemusic.api.ResponsiveMusic;
 import net.minecraft.resources.FileToIdConverter;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
